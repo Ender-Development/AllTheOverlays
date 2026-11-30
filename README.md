@@ -61,7 +61,7 @@ output = "{{readme}}".replaceAll("<br>", "\n")
 ## <img src='https://raw.githubusercontent.com/Ender-Development/.github/refs/heads/master/assets/ender-development/about.svg' alt='`~ $ java -jar about.jar`' />
 This mod contains multiple rewrites of previously released mods as well as new additional features, which are all related to useful overlays and additional ingame features:
 - [More Overlays](https://www.curseforge.com/minecraft/mc-mods/more-overlays) (including various bug fixes)
-- [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer)
+- [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer) (additional options, use forge config, ...)
 - [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' and 'Controlling' implementation)
 
 More to come!
