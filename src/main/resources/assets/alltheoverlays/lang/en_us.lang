@@ -1,0 +1,12 @@
+gui.alltheoverlays.display.fps=FPS: %d
+gui.alltheoverlays.display.one_low=1%% Low: %d
+gui.alltheoverlays.display.zero_zero_one_low=0.01%% Low: %d
+gui.alltheoverlays.display.tps=TPS: %s
+gui.alltheoverlays.display.avgtps=Average TPS: %s
+gui.alltheoverlays.display.ticks=Time per Tick: %sms
+gui.alltheoverlays.display.ping=Ping: %d ms
+gui.alltheoverlays.display.ram=RAM: %d
+gui.alltheoverlays.display.cpu=CPU: %d%%
+gui.alltheoverlays.display.vram=VRAM: %d
+
+key.alltheoverlays.toggle_overlay=Toggle Performance Overlay
