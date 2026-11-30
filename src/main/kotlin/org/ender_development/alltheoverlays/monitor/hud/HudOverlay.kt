@@ -31,16 +31,16 @@ object HudOverlay {
 
     private fun hudText(fps: Int): List<String> = AllTheOverlaysConfig.MONITOR.order.split($$"$n").map {
         it.replace($$"$fps", if (AllTheOverlaysConfig.MONITOR.showFps) I18n.format("gui.${Reference.MOD_ID}.display.fps", fps) else "")
-        .replace($$"$low1", if (AllTheOverlaysConfig.MONITOR.showOnePercentLow) I18n.format("gui.${Reference.MOD_ID}.display.one_low", HudManager.oneLow) else "")
-        .replace($$"$low001", if (AllTheOverlaysConfig.MONITOR.showZeroZeroOneLow) I18n.format("gui.${Reference.MOD_ID}.display.zero_zero_one_low", HudManager.zeroZeroOneLow) else "")
-        .replace($$"$tps", if (AllTheOverlaysConfig.MONITOR.showTps) I18n.format("gui.${Reference.MOD_ID}.display.tps", HudManager.tps) else "")
-        .replace($$"$avgtps", if (AllTheOverlaysConfig.MONITOR.showAvgTps) I18n.format("gui.${Reference.MOD_ID}.display.avgtps", HudManager.avgTps) else "")
-        .replace($$"$tick", if (AllTheOverlaysConfig.MONITOR.showTicks) I18n.format("gui.${Reference.MOD_ID}.display.ticks", "%.2f".format(HudManager.tick)) else "")
-        .replace($$"$ping", if (AllTheOverlaysConfig.MONITOR.showPing) I18n.format("gui.${Reference.MOD_ID}.display.ping", HudManager.ping) else "")
-        .replace($$"$ram", if (AllTheOverlaysConfig.MONITOR.showRam) I18n.format("gui.${Reference.MOD_ID}.display.ram", HudManager.ramLoad) else "")
-        .replace($$"$cpu", if (AllTheOverlaysConfig.MONITOR.showCpu) I18n.format("gui.${Reference.MOD_ID}.display.cpu", "%03d".format(HudManager.cpuLoad)) else "")
-        .replace($$"$vram", if (AllTheOverlaysConfig.MONITOR.showVram) I18n.format("gui.${Reference.MOD_ID}.display.vram", HudManager.vramLoad) else "")
-        .trim().removeSuffix("|").removePrefix("|").trim()
+            .replace($$"$low1", if (AllTheOverlaysConfig.MONITOR.showOnePercentLow) I18n.format("gui.${Reference.MOD_ID}.display.one_low", HudManager.oneLow) else "")
+            .replace($$"$low001", if (AllTheOverlaysConfig.MONITOR.showZeroZeroOneLow) I18n.format("gui.${Reference.MOD_ID}.display.zero_zero_one_low", HudManager.zeroZeroOneLow) else "")
+            .replace($$"$tps", if (AllTheOverlaysConfig.MONITOR.showTps) I18n.format("gui.${Reference.MOD_ID}.display.tps", HudManager.tps) else "")
+            .replace($$"$avgtps", if (AllTheOverlaysConfig.MONITOR.showAvgTps) I18n.format("gui.${Reference.MOD_ID}.display.avgtps", HudManager.avgTps) else "")
+            .replace($$"$tick", if (AllTheOverlaysConfig.MONITOR.showTicks) I18n.format("gui.${Reference.MOD_ID}.display.ticks", "%.2f".format(HudManager.tick)) else "")
+            .replace($$"$ping", if (AllTheOverlaysConfig.MONITOR.showPing) I18n.format("gui.${Reference.MOD_ID}.display.ping", HudManager.ping) else "")
+            .replace($$"$ram", if (AllTheOverlaysConfig.MONITOR.showRam) I18n.format("gui.${Reference.MOD_ID}.display.ram", HudManager.ramLoad) else "")
+            .replace($$"$cpu", if (AllTheOverlaysConfig.MONITOR.showCpu) I18n.format("gui.${Reference.MOD_ID}.display.cpu", "%03d".format(HudManager.cpuLoad)) else "")
+            .replace($$"$vram", if (AllTheOverlaysConfig.MONITOR.showVram) I18n.format("gui.${Reference.MOD_ID}.display.vram", HudManager.vramLoad) else "")
+            .trim().removeSuffix("|").removePrefix("|").trim()
     }
 
     private fun drawOverlay(x: Int, y: Int, text: List<String>, fps: Int) {
@@ -53,7 +53,16 @@ object HudOverlay {
 
         val scaledResolution = ScaledResolution(mc)
 
-        val (drawX, drawY) = AllTheOverlaysConfig.MONITOR.position.drawBox(x, y, width, height, scaledResolution.scaledWidth, scaledResolution.scaledHeight, AllTheOverlaysConfig.MONITOR.colorBorder.color().rgb, AllTheOverlaysConfig.MONITOR.colorBackground.color().rgb)
+        val (drawX, drawY) = AllTheOverlaysConfig.MONITOR.position.drawBox(
+            x,
+            y,
+            width,
+            height,
+            scaledResolution.scaledWidth,
+            scaledResolution.scaledHeight,
+            AllTheOverlaysConfig.MONITOR.colorBorder.color().rgb,
+            AllTheOverlaysConfig.MONITOR.colorBackground.color().rgb,
+        )
 
         val yText = drawY + padding
         val color = AllTheOverlaysConfig.MONITOR.colorText.color().rgb.takeIf { !AllTheOverlaysConfig.MONITOR.dynamicTextColor } ?: when {
