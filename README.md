@@ -6,7 +6,7 @@ output = [
 '{{mod_name}}'
 	].join(' ')
 -->
-# <img src="src/main/resources/assets/template_mod/textures/logo.png" height="42" width="42"> Ender-Development.org Template
+# <img src="src/main/resources/assets/alltheoverlays/textures/logo.png" height="42" width="42"> All the Overlays
 <!---freshmark /header -->
 <!---freshmark shields
 function linkShield(name, value, suffix, url) {
@@ -49,37 +49,22 @@ output = shields.join("\n");
 [![Gradle](https://img.shields.io/badge/Gradle-9.9.3-blue?logo=gradle&logoColor=02303A&color=02303A)](https://gradle.org/releases/)
 
 
-[![Latest Release](https://img.shields.io/badge/Latest_Release-2.5.0-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/EnderDevelopmentTemplate/releases/tag/2.5.0)
-[![License](https://img.shields.io/badge/License-LGPL--3.0--only-blue?logo=spdx&color=4398CC)](https://github.com/Ender-Development/EnderDevelopmentTemplate/blob/master/LICENSE)
+[![Maven](https://img.shields.io/badge/Maven-org.ender__development%3Aalltheoverlays-blue?logo=apachemaven&logoColor=C71A36&color=C71A36)](https://maven.ender-development.org/org/ender_development/alltheoverlays/0.0.1/)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-0.0.1-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/AllTheOverlays/releases/tag/0.0.1)
+[![License](https://img.shields.io/badge/License-LGPL--3.0--only-blue?logo=spdx&color=4398CC)](https://github.com/Ender-Development/AllTheOverlays/blob/master/LICENSE)
 
-> Universal Java / Kotlin Template for Minecraft 1.12 utilizing the latest tooling. If you have further questions, feel free to reach out to us.
+> Collection of useful overlays and client related features.
 <!---freshmark /shields -->
 <!---freshmark description
 output = "{{readme}}".replaceAll("<br>", "\n")
 -->
 ## <img src='https://raw.githubusercontent.com/Ender-Development/.github/refs/heads/master/assets/ender-development/about.svg' alt='`~ $ java -jar about.jar`' />
-This is the successor to our [Catalyx-Template](https://github.com/Ender-Development/Catalyx-Template). The main changes are:
-- adapt [RFG 2.0+](https://github.com/GTNewHorizons/RetroFuturaGradle/releases), which requires Java 25 in the dev env
-- remove the build-in plugin, everything is now handled by `build.gradle.kts` and `settings.gradle.kts`
-- choose between Java and Kotlin, write your mod in whatever language you prefer
-- project configuration through `project.properties`, `dependencies.properties`, and `tags.properties`
-- the `gradle.properties` file is no longer intended to be edited by the user
-- automate property documentation, see [PROPERTIES.md](gradle/template/PROPERTIES.md)
-- automate mixin file generation
-- automate `README.md` population
-- add additional shields/badges to the `README.md` once the project is published
-- all `*.properties` can be used in lang and mixin files
-- project version is now managed via tags
-- publishing information are acquired via [ModDex.gg API](https://moddex.gg/api/docs)
-- manage dependencies via a `keys#url` approach, for more information check out `dependencies.properties`
+This mod contains multiple rewrites of previously released mods as well as new additional features, which are all related to useful overlays and additional ingame features:
+- [More Overlays](https://www.curseforge.com/minecraft/mc-mods/more-overlays) (including various bug fixes)
+- [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer)
+- [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' and 'Controlling' implementation)
 
-Besides these the template still offers:
-- automatic Tag (Java) / Reference (Kotlin) class creation, based on `tags.properties`
-- built-in mixin, coremod and access transformer support, all configured via the `project.properties` defaulting to the common Ender-Development.org values
-- credential management via `secrets.properties`, check `secrets.example.properties` for a template
-- providing most common mavens by default
-- buildscripts can be updated via task
-- preconfigured idea tasks
+More to come!
 <!---freshmark /description -->
 <!-- modrinth_exclude.start -->
 <!---freshmark partnership
