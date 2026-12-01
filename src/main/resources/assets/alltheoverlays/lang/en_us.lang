@@ -9,5 +9,5 @@ gui.alltheoverlays.display.ram=RAM: %d
 gui.alltheoverlays.display.cpu=CPU: %d%%
 gui.alltheoverlays.display.vram=VRAM: %d
 
-key.alltheoverlays.toggle_overlay=Toggle Performance Overlay
+key.alltheoverlays.toggle_performance_overlay=Toggle Performance Overlay
 key.alltheoverlays.toggle_light_overlay=Toggle Light Overlay
