@@ -10,6 +10,7 @@ import net.minecraftforge.common.config.ConfigManager
 import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.monitor.MonitorConfig
 
 @Config(modid = Reference.MOD_ID, name = Reference.MOD_ID)
@@ -26,4 +27,8 @@ object AllTheOverlaysConfig {
     @JvmField
     @Config.Name("Resource Monitor")
     val MONITOR = MonitorConfig()
+
+    @JvmField
+    @Config.Comment("Light Level Overlay")
+    val LIGHTLEVEL = LightOverlayConfig()
 }

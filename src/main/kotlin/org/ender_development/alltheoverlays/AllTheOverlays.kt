@@ -11,6 +11,7 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent
 import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
+import org.ender_development.alltheoverlays.lightoverlay.LightInputHandler
 import org.ender_development.alltheoverlays.monitor.MonitorHandler
 import org.ender_development.alltheoverlays.monitor.network.TpsPing
 import java.util.logging.Logger
@@ -23,7 +24,7 @@ import java.util.logging.Logger
 )
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 object AllTheOverlays {
-    val logger = Logger.getLogger(Reference.MOD_ID)
+    val logger: Logger = Logger.getLogger(Reference.MOD_ID)
 
     val networkHandler: SimpleNetworkWrapper = NetworkRegistry.INSTANCE.newSimpleChannel(Reference.MOD_ID)
 
@@ -37,6 +38,7 @@ object AllTheOverlays {
     fun init(event: FMLInitializationEvent) {
         if (event.side == Side.CLIENT) {
             MonitorHandler.init()
+            LightInputHandler.init()
         }
     }
 }
