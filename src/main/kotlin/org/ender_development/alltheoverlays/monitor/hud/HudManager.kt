@@ -8,6 +8,7 @@ package org.ender_development.alltheoverlays.monitor.hud
 import com.sun.management.OperatingSystemMXBean
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.I18n
+import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.utils.Utils
 import org.lwjgl.BufferUtils
@@ -21,7 +22,7 @@ object HudManager {
     private val fpsSamples = ArrayDeque<Int>(MAX_SAMPELS)
     private val tpsSamples = ArrayDeque<Int>(MAX_SAMPELS)
 
-    var visible = false
+    var visible = AllTheOverlaysConfig.MONITOR.onByDefault
 
     var tps = 20.0
     var tick = 50.0

@@ -10,6 +10,11 @@ import org.ender_development.alltheoverlays.utils.enums.GuiPosition
 
 class MonitorConfig {
     @JvmField
+    @Config.RequiresMcRestart
+    @Config.Comment("Should the overlay be shown by default?")
+    var onByDefault = false
+
+    @JvmField
     @Config.Comment("Overlay Position")
     var position = GuiPosition.TOP_LEFT
 

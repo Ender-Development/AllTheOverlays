@@ -25,6 +25,7 @@ class LightOverlayRenderer : LightRenderer {
         private val texture = ResourceLocation(Reference.MOD_ID, "textures/blank.png")
         private val render = Minecraft.getMinecraft().renderManager
 
+        // Gets wonky at 20Mio+ x / z
         fun renderCross(pos: BlockPos, color: Color) {
             val y = pos.y + 0.005
             val x0 = pos.x.toDouble()

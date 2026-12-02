@@ -20,7 +20,7 @@ import org.ender_development.alltheoverlays.utils.Utils
 
 @Mod.EventBusSubscriber
 object LightOverlayHandler {
-    private var enabled = false
+    private var enabled = AllTheOverlaysConfig.LIGHTLEVEL.onByDefault
     var renderer: LightRenderer? = null
     var scanner: LightScanner? = null
 

@@ -9,6 +9,11 @@ import net.minecraftforge.common.config.Config
 
 class LightOverlayConfig {
     @JvmField
+    @Config.RequiresMcRestart
+    @Config.Comment("Should the overlay be shown by default?")
+    var onByDefault = false
+
+    @JvmField
     @Config.Comment("Range of the lightoverlay (positive Y)")
     var upRange = 4
 
