@@ -6,6 +6,7 @@
 package org.ender_development.alltheoverlays.lightoverlay
 
 import net.minecraft.entity.EntityLiving
+import net.minecraft.init.Blocks
 import net.minecraft.util.math.AxisAlignedBB
 import net.minecraft.util.math.BlockPos
 import net.minecraft.world.EnumSkyBlock
@@ -22,6 +23,7 @@ open class LightScannerVanilla : LightScannerBase() {
     override fun getSpawnModeAt(pos: BlockPos, world: World): RenderType {
         val state = world.getBlockState(pos.down())
         return when {
+            state.block == Blocks.BEDROCK -> RenderType.NONE
             world.getLightFor(EnumSkyBlock.BLOCK, pos) >= AllTheOverlaysConfig.LIGHTLEVEL.saveLevel -> RenderType.NONE
             !state.block.canCreatureSpawn(state, world, pos.down(), EntityLiving.SpawnPlacementType.ON_GROUND) -> RenderType.NONE
             !checkCollision(pos, world) -> RenderType.NONE
