@@ -39,7 +39,7 @@ abstract class LightScannerBase : LightScanner {
 
     override fun getLightModes(): List<Pair<BlockPos, RenderType>> = overlayCache
 
-    fun shouldCheck(pos: BlockPos, world: World): Boolean {
+    override fun shouldCheck(pos: BlockPos, world: World): Boolean {
         if (AllTheOverlaysConfig.LIGHTLEVEL.ignoreSpawn) return true
         val biome = world.getBiome(pos)
         return biome.spawningChance > 0 && biome.getSpawnableList(EnumCreatureType.MONSTER).isNotEmpty()

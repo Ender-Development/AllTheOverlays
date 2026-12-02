@@ -6,8 +6,10 @@
 package org.ender_development.alltheoverlays.monitor.hud
 
 import com.sun.management.OperatingSystemMXBean
+import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.I18n
 import org.ender_development.alltheoverlays.Reference
+import org.ender_development.alltheoverlays.utils.Utils
 import org.lwjgl.BufferUtils
 import org.lwjgl.opengl.GL11
 import org.lwjgl.opengl.GLContext
@@ -35,8 +37,8 @@ object HudManager {
     val ramLoad: String
         get() = Runtime.getRuntime().let {
             val used = ((it.totalMemory() - it.freeMemory()) / 1048576L).toInt()
-            val total = (it.maxMemory() / 1048576L).toInt()
-            return@let "$used/${total}MB"
+            val total = (it.maxMemory() / 1048576L).toInt().toString()
+            return@let "${"%0${total.length}d".format(used)}/${total}MB"
         }
     val cpuLoad: Int
         get() = try {
@@ -52,7 +54,9 @@ object HudManager {
                 caps.GL_NVX_gpu_memory_info -> {
                     val total = GL11.glGetInteger(36936)
                     val avail = GL11.glGetInteger(36937)
-                    "${(total - avail) / 1024}/${total / 1024}MB"
+                    val totalMB = (total / 1024).toString()
+                    val availMB = "%0${totalMB.length}d".format((total - avail) / 1024)
+                    "$availMB/${totalMB}MB"
                 }
 
                 caps.GL_ATI_meminfo -> {
@@ -69,6 +73,7 @@ object HudManager {
 
     fun toggleVisibility() {
         visible = !visible
+        Utils.notifyPlayer("toggle_performance_overlay", visible, Minecraft.getMinecraft().player)
     }
 
     fun updateTpsPing(newTps: Double, newTick: Double, newPing: Int) {

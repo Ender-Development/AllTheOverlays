@@ -14,7 +14,7 @@ import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.lightoverlay.api.LightScannerBase
 import org.ender_development.alltheoverlays.lightoverlay.api.RenderType
 
-class LightScannerVanilla : LightScannerBase() {
+open class LightScannerVanilla : LightScannerBase() {
     companion object {
         private val TEST_BB = AxisAlignedBB(0.6 / 2, 0.0, 0.6 / 2, 1 - 0.6 / 2, 1.0, 1 - 0.6 / 2)
     }

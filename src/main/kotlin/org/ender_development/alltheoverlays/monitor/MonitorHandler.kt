@@ -22,7 +22,7 @@ class MonitorHandler {
         lateinit var toggleOverlay: KeyBinding
 
         fun init() {
-            toggleOverlay = KeyBinding("key.${Reference.MOD_ID}.toggle_performance_overlay", KeyConflictContext.IN_GAME, Keyboard.KEY_COMMA, "key.categories.misc")
+            toggleOverlay = KeyBinding("key.${Reference.MOD_ID}.toggle_performance_overlay", KeyConflictContext.IN_GAME, Keyboard.KEY_F8, "key.categories.misc")
             ClientRegistry.registerKeyBinding(toggleOverlay)
             MinecraftForge.EVENT_BUS.register(MonitorHandler())
         }

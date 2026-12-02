@@ -16,6 +16,7 @@ import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.lightoverlay.api.LightOverlayReloadEvent
 import org.ender_development.alltheoverlays.lightoverlay.api.LightRenderer
 import org.ender_development.alltheoverlays.lightoverlay.api.LightScanner
+import org.ender_development.alltheoverlays.utils.Utils
 
 @Mod.EventBusSubscriber
 object LightOverlayHandler {
@@ -29,6 +30,7 @@ object LightOverlayHandler {
         if (LightOverlayHandler.enabled == enabled) return
         if (enabled) reloadHandlerInternal() else scanner?.clear()
         LightOverlayHandler.enabled = enabled
+        Utils.notifyPlayer("toggle_light_overlay", enabled, Minecraft.getMinecraft().player)
     }
 
     @JvmStatic

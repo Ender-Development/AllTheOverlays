@@ -5,6 +5,8 @@
 
 package org.ender_development.alltheoverlays.utils.extensions
 
+import net.minecraft.client.resources.I18n
+import net.minecraftforge.fml.common.FMLCommonHandler
 import org.ender_development.alltheoverlays.Reference
 import java.awt.Color
 
@@ -16,4 +18,11 @@ fun String.color(): Color {
     val blue = Integer.parseInt(hex.substring(4, 6), 16)
     val alpha = Integer.parseInt(hex.substring(6, 8), 16)
     return Color(red, green, blue, alpha)
+}
+
+fun String.translate(vararg format: Any): String = if (FMLCommonHandler.instance().effectiveSide.isServer) {
+    @Suppress("DEPRECATION")
+    net.minecraft.util.text.translation.I18n.translateToLocalFormatted(this, *format)
+} else {
+    I18n.format(this, *format)
 }

@@ -7,9 +7,11 @@ package org.ender_development.alltheoverlays.lightoverlay.api
 
 import net.minecraft.entity.player.EntityPlayer
 import net.minecraft.util.math.BlockPos
+import net.minecraft.world.World
 
 interface LightScanner {
     fun update(player: EntityPlayer)
     fun clear()
     fun getLightModes(): List<Pair<BlockPos, RenderType>>
+    fun shouldCheck(pos: BlockPos, world: World): Boolean
 }
