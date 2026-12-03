@@ -11,6 +11,8 @@ import net.minecraftforge.fml.common.event.FMLPreInitializationEvent
 import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
+import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsHandler
+import org.ender_development.alltheoverlays.chunkbounds.ChunkInputHandler
 import org.ender_development.alltheoverlays.lightoverlay.LightInputHandler
 import org.ender_development.alltheoverlays.monitor.MonitorHandler
 import org.ender_development.alltheoverlays.monitor.network.TpsPing
@@ -39,6 +41,8 @@ object AllTheOverlays {
         if (event.side == Side.CLIENT) {
             MonitorHandler.init()
             LightInputHandler.init()
+            ChunkBoundsHandler.init()
+            ChunkInputHandler.init()
         }
     }
 }

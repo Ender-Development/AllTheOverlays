@@ -12,8 +12,15 @@ gui.alltheoverlays.display.vram=VRAM: %d
 msg.alltheoverlays.on=§aON
 msg.alltheoverlays.off=§cOFF
 
+msg.alltheoverlays.none=§7OFF
+msg.alltheoverlays.corners=§eCORNERS
+msg.alltheoverlays.grid=§bGRID
+msg.alltheoverlays.region=§dREGION
+
 msg.alltheoverlays.toggle_performance_overlay=Performance Overlay: %s
 msg.alltheoverlays.toggle_light_overlay=Light Overlay: %s
+msg.alltheoverlays.toggle_chunk_overlay=Chunk Overlay: %s
 
 key.alltheoverlays.toggle_performance_overlay=Toggle Performance Overlay
 key.alltheoverlays.toggle_light_overlay=Toggle Light Overlay
+key.alltheoverlays.toggle_chunk_overlay=Toggle Chunk Overlay

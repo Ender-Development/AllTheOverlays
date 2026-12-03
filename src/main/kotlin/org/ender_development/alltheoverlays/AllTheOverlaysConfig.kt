@@ -10,6 +10,7 @@ import net.minecraftforge.common.config.ConfigManager
 import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.monitor.MonitorConfig
 
@@ -25,10 +26,14 @@ object AllTheOverlaysConfig {
     }
 
     @JvmField
-    @Config.Name("Resource Monitor")
+    @Config.Name("Resource Monitor Overlay")
     val MONITOR = MonitorConfig()
 
     @JvmField
     @Config.Comment("Light Level Overlay")
     val LIGHTLEVEL = LightOverlayConfig()
+
+    @JvmField
+    @Config.Comment("Chunk Bounds Overlay")
+    val CHUNKBOUNDS = ChunkBoundsConfig()
 }

@@ -74,7 +74,7 @@ object HudManager {
 
     fun toggleVisibility() {
         visible = !visible
-        Utils.notifyPlayer("toggle_performance_overlay", visible, Minecraft.getMinecraft().player)
+        Utils.notifyPlayer("toggle_performance_overlay", if (visible) "on" else "off", Minecraft.getMinecraft().player)
     }
 
     fun updateTpsPing(newTps: Double, newTick: Double, newPing: Int) {

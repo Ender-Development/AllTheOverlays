@@ -30,7 +30,7 @@ object LightOverlayHandler {
         if (LightOverlayHandler.enabled == enabled) return
         if (enabled) reloadHandlerInternal() else scanner?.clear()
         LightOverlayHandler.enabled = enabled
-        Utils.notifyPlayer("toggle_light_overlay", enabled, Minecraft.getMinecraft().player)
+        Utils.notifyPlayer("toggle_light_overlay", if (enabled) "on" else "off", Minecraft.getMinecraft().player)
     }
 
     @JvmStatic
