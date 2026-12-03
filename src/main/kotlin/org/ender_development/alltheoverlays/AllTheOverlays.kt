@@ -26,6 +26,7 @@ import kotlin.math.min
     name = Reference.MOD_NAME,
     version = Reference.VERSION,
     modLanguageAdapter = Reference.KOTLIN_LANGUAGE_ADAPTER,
+    dependencies = "required-after:forgelin_continuous@[${Reference.KOTLIN_VERSION},);after:jei"
 )
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 object AllTheOverlays {
