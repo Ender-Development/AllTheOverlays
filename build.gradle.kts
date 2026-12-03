@@ -1,4 +1,4 @@
-// v2.5.0
+// v2.5.1
 
 // =====================================================================================
 //  BUILDSCRIPT-MANAGED FILE: DO NOT EDIT
@@ -695,11 +695,11 @@ publishMods {
 }
 tasks.named("publishCurseforge").configure {
     dependsOn(tasks.reobfJar)
-    onlyIf { props.flag("publish_to_curseforge", true) && moddexProject!!.curseforge != null }
+    onlyIf { props.flag("publish_to_curseforge", true) && moddexProject?.curseforge != null }
 }
 tasks.named("publishModrinth").configure {
     dependsOn(tasks.reobfJar)
-    onlyIf { props.flag("publish_to_modrinth", true) && moddexProject!!.modrinth != null }
+    onlyIf { props.flag("publish_to_modrinth", true) && moddexProject?.modrinth != null }
 }
 // endregion
 repositories {
