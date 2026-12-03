@@ -56,12 +56,18 @@ output = shields.join("\n");
 > Collection of useful overlays and client related features.
 <!---freshmark /shields -->
 <!---freshmark description
-output = "{{readme}}".replaceAll("<br>", "\n")
+output = "{{readme}}".replaceAll("<br>", "\n").replaceAll("--- ", "    - ").replaceAll("-- ", "  - ")
 -->
 ## <img src='https://raw.githubusercontent.com/Ender-Development/.github/refs/heads/master/assets/ender-development/about.svg' alt='`~ $ java -jar about.jar`' />
 This mod contains multiple rewrites of previously released mods as well as new additional features, which are all related to useful overlays and additional ingame features:
-- [More Overlays](https://www.curseforge.com/minecraft/mc-mods/more-overlays) (including various bug fixes)
-- [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer) (additional options, use forge config, ...)
+- [More Overlays](https://www.curseforge.com/minecraft/mc-mods/more-overlays)
+  - fix offset in region overlay
+  - fix rendering issues in container search
+- [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer)
+  - configuration through forge setting menu
+  - tweak order of shown fields
+  - fix fluctuating tps report
+  - fix method to obtain server tps, based on the forge tps command
 - [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' and 'Controlling' implementation)
 
 More to come!
