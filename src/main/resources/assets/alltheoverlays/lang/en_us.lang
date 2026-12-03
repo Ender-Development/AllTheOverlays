@@ -24,3 +24,10 @@ msg.alltheoverlays.toggle_chunk_overlay=Chunk Overlay: %s
 key.alltheoverlays.toggle_performance_overlay=Toggle Performance Overlay
 key.alltheoverlays.toggle_light_overlay=Toggle Light Overlay
 key.alltheoverlays.toggle_chunk_overlay=Toggle Chunk Overlay
+
+config.alltheoverlays.monitor=Resource Overlay
+config.alltheoverlays.monitor.tooltip=Show CPU, RAM, VRAM usage as well as world ms per tick, ping, etc.
+config.alltheoverlays.light=Light Level Overlay
+config.alltheoverlays.light.tooltip=Toggleable light overlay to identify spawnable spaces
+config.alltheoverlays.chunk=Chunk Border Overlay
+config.alltheoverlays.chunk.tooltip=Toggleable chunk overlay with additional modes

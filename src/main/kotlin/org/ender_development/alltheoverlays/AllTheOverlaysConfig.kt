@@ -14,7 +14,7 @@ import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.monitor.MonitorConfig
 
-@Config(modid = Reference.MOD_ID, name = Reference.MOD_ID)
+@Config(modid = Reference.MOD_ID, name = Reference.MOD_ID, category = "")
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 object AllTheOverlaysConfig {
     @JvmStatic
@@ -26,14 +26,17 @@ object AllTheOverlaysConfig {
     }
 
     @JvmField
-    @Config.Name("Resource Monitor Overlay")
+    @Config.LangKey("config.alltheoverlays.monitor")
+    @Config.Comment("Show CPU, RAM, VRAM usage as well as world ms per tick, ping, etc.")
     val MONITOR = MonitorConfig()
 
     @JvmField
-    @Config.Comment("Light Level Overlay")
+    @Config.LangKey("config.alltheoverlays.light")
+    @Config.Comment("Toggleable light overlay to identify spawnable spaces")
     val LIGHTLEVEL = LightOverlayConfig()
 
     @JvmField
-    @Config.Comment("Chunk Bounds Overlay")
+    @Config.LangKey("config.alltheoverlays.chunk")
+    @Config.Comment("Toggleable chunk overlay with additional modes")
     val CHUNKBOUNDS = ChunkBoundsConfig()
 }
