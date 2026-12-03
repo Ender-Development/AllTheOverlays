@@ -49,8 +49,8 @@ output = shields.join("\n");
 [![Gradle](https://img.shields.io/badge/Gradle-9.9.3-blue?logo=gradle&logoColor=02303A&color=02303A)](https://gradle.org/releases/)
 
 
-[![Maven](https://img.shields.io/badge/Maven-org.ender__development%3Aalltheoverlays-blue?logo=apachemaven&logoColor=C71A36&color=C71A36)](https://maven.ender-development.org/org/ender_development/alltheoverlays/0.0.1/)
-[![Latest Release](https://img.shields.io/badge/Latest_Release-0.0.1-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/AllTheOverlays/releases/tag/0.0.1)
+[![Maven](https://img.shields.io/badge/Maven-org.ender__development%3Aalltheoverlays-blue?logo=apachemaven&logoColor=C71A36&color=C71A36)](https://maven.ender-development.org/org/ender_development/alltheoverlays/0.1.0/)
+[![Latest Release](https://img.shields.io/badge/Latest_Release-0.1.0-blue?logo=semver&logoColor=FFFFFF&color=3F4551)](https://github.com/Ender-Development/AllTheOverlays/releases/tag/0.1.0)
 [![License](https://img.shields.io/badge/License-LGPL--3.0--only-blue?logo=spdx&color=4398CC)](https://github.com/Ender-Development/AllTheOverlays/blob/master/LICENSE)
 
 > Collection of useful overlays and client related features.
