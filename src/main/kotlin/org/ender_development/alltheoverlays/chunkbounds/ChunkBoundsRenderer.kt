@@ -14,6 +14,7 @@ import net.minecraft.util.ResourceLocation
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.utils.enums.GuiPosition
+import org.ender_development.alltheoverlays.utils.extensions.applyToGlStateManager
 import org.ender_development.alltheoverlays.utils.extensions.color
 import org.lwjgl.opengl.GL11
 import java.awt.Color
@@ -62,7 +63,7 @@ object ChunkBoundsRenderer {
 
         val radius = AllTheOverlaysConfig.CHUNKBOUNDS.radius * 16
 
-        setColor(AllTheOverlaysConfig.CHUNKBOUNDS.edgeColor.color())
+        AllTheOverlaysConfig.CHUNKBOUNDS.edgeColor.color().applyToGlStateManager()
         val offsets = (-16 - radius)..radius step 16
         offsets.forEach { xo ->
             offsets.forEach { yo ->
@@ -71,13 +72,13 @@ object ChunkBoundsRenderer {
         }
 
         if (AllTheOverlaysConfig.CHUNKBOUNDS.middle) {
-            setColor(AllTheOverlaysConfig.CHUNKBOUNDS.middleColor.color())
+            AllTheOverlaysConfig.CHUNKBOUNDS.middleColor.color().applyToGlStateManager()
             renderEdge(x0 + 8, z0 + 8, h, h3)
         }
 
         when (ChunkBoundsHandler.renderMode) {
             RenderMode.GRID -> {
-                setColor(AllTheOverlaysConfig.CHUNKBOUNDS.gridColor.color())
+                AllTheOverlaysConfig.CHUNKBOUNDS.gridColor.color().applyToGlStateManager()
                 renderGrid(x0, h1, z0 - 0.005, x0, h2, z1 + 0.005, 1.0)
                 renderGrid(x1, h1, z0 - 0.005, x1, h2, z1 + 0.005, 1.0)
                 renderGrid(x0 - 0.005, h1, z0, x1 + 0.005, h2, z0, 1.0)
@@ -90,7 +91,7 @@ object ChunkBoundsRenderer {
                 val (regionBorderY0, regionBorderY1) = (player.chunkCoordY.floorDiv(ChunkBoundsHandler.REGION_SIZE) * regionBlocks).let { it to it + regionBlocks }
                 val (regionBorderZ0, regionBorderZ1) = (player.chunkCoordZ.floorDiv(ChunkBoundsHandler.REGION_SIZE) * regionBlocks).let { it to it + regionBlocks }
 
-                setColor(AllTheOverlaysConfig.CHUNKBOUNDS.gridColor.color())
+                AllTheOverlaysConfig.CHUNKBOUNDS.gridColor.color().applyToGlStateManager()
                 renderGrid(regionBorderX0 - 0.005, regionBorderY0 - 0.005, regionBorderZ0 - 0.005, regionBorderX1 + 0.005, regionBorderY1 + 0.005, regionBorderZ1 + 0.005, 16.0)
             }
 
@@ -99,11 +100,6 @@ object ChunkBoundsRenderer {
 
         GlStateManager.enableDepth()
         GlStateManager.popMatrix()
-    }
-
-    private fun setColor(color: Color) {
-        val components = color.getRGBComponents(null)
-        GlStateManager.color(components[0], components[1], components[2])
     }
 
     private fun renderEdge(x: Double, z: Double, h: Double, h3: Double) {

@@ -15,6 +15,7 @@ import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsHandler
+import org.ender_development.alltheoverlays.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayHandler
 import org.ender_development.alltheoverlays.monitor.MonitorHandler
 import org.ender_development.alltheoverlays.monitor.ServerStats
@@ -26,7 +27,7 @@ import kotlin.math.min
     name = Reference.MOD_NAME,
     version = Reference.VERSION,
     modLanguageAdapter = Reference.KOTLIN_LANGUAGE_ADAPTER,
-    dependencies = "required-after:forgelin_continuous@[${Reference.KOTLIN_VERSION},);after:jei;"
+    dependencies = "required-after:forgelin_continuous@[${Reference.KOTLIN_VERSION},);after:jei;",
 )
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
 object AllTheOverlays {
@@ -46,6 +47,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.MONITOR.enabled) MonitorHandler.init()
             if (AllTheOverlaysConfig.LIGHTLEVEL.enabled) LightOverlayHandler.init()
             if (AllTheOverlaysConfig.CHUNKBOUNDS.enabled) ChunkBoundsHandler.init()
+            if (AllTheOverlaysConfig.ITEMSEARCH.enabled) ItemSearchHandler.init()
         }
     }
 

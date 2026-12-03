@@ -11,6 +11,7 @@ import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsConfig
+import org.ender_development.alltheoverlays.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.monitor.MonitorConfig
 
@@ -39,4 +40,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.chunk")
     @Config.Comment("Toggleable chunk overlay with additional modes")
     val CHUNKBOUNDS = ChunkBoundsConfig()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.item")
+    @Config.Comment("Use JEI / HEI textbox to search in containers")
+    val ITEMSEARCH = ItemSearchConfig()
 }

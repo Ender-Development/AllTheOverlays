@@ -31,3 +31,5 @@ config.alltheoverlays.light=Light Level Overlay
 config.alltheoverlays.light.tooltip=Toggleable light overlay to identify spawnable spaces
 config.alltheoverlays.chunk=Chunk Border Overlay
 config.alltheoverlays.chunk.tooltip=Toggleable chunk overlay with additional modes
+config.alltheoverlays.item=JEI / HEI Item Search
+config.alltheoverlays.item.tooltip=Use JEI / HEI textbox to search in containers
