@@ -11,6 +11,11 @@ import org.ender_development.alltheoverlays.utils.enums.GuiPosition
 class MonitorConfig {
     @JvmField
     @Config.RequiresMcRestart
+    @Config.Comment("Should this feature be enabled?")
+    var enabled = true
+
+    @JvmField
+    @Config.RequiresMcRestart
     @Config.Comment("Should the overlay be shown by default?")
     var onByDefault = false
 
@@ -80,7 +85,7 @@ class MonitorConfig {
 
     @JvmField
     @Config.Comment("Overlay X Offset")
-    var overlayOffsetX = 0
+    var overlayOffsetX = 10
 
     @JvmField
     @Config.Comment("Overlay Y Offset")

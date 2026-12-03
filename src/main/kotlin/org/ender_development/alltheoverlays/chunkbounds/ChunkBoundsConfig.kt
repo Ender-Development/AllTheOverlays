@@ -1,12 +1,23 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.chunkbounds
 
 import net.minecraftforge.common.config.Config
+import org.ender_development.alltheoverlays.utils.enums.GuiPosition
 
 class ChunkBoundsConfig {
     @JvmField
     @Config.RequiresMcRestart
+    @Config.Comment("Should this feature be enabled?")
+    var enabled = true
+
+    @JvmField
+    @Config.RequiresMcRestart
     @Config.Comment("Should the overlay be shown by default?")
-    var onByDefault = RenderMode.NONE
+    var defaultMode = RenderMode.NONE
 
     @JvmField
     @Config.Comment("Radius (in Chunks) to show the edges (red line)")
@@ -31,4 +42,16 @@ class ChunkBoundsConfig {
     @JvmField
     @Config.Comment("Line width for chunk boundaries")
     var boundsLineWidth = 2f
+
+    @JvmField
+    @Config.Comment("Region Overlay Position")
+    var position = GuiPosition.TOP_RIGHT
+
+    @JvmField
+    @Config.Comment("Region Overlay X Offset")
+    var overlayOffsetX = 10
+
+    @JvmField
+    @Config.Comment("Region Overlay Y Offset")
+    var overlayOffsetY = 10
 }

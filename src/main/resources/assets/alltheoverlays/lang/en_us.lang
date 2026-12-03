@@ -15,7 +15,7 @@ msg.alltheoverlays.off=§cOFF
 msg.alltheoverlays.none=§7OFF
 msg.alltheoverlays.corners=§eCORNERS
 msg.alltheoverlays.grid=§bGRID
-msg.alltheoverlays.region=§dREGION
+msg.alltheoverlays.regions=§dREGIONS
 
 msg.alltheoverlays.toggle_performance_overlay=Performance Overlay: %s
 msg.alltheoverlays.toggle_light_overlay=Light Overlay: %s

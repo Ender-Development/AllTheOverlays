@@ -6,41 +6,59 @@
 package org.ender_development.alltheoverlays.lightoverlay
 
 import net.minecraft.client.Minecraft
+import net.minecraft.client.settings.KeyBinding
 import net.minecraftforge.client.event.RenderWorldLastEvent
+import net.minecraftforge.client.settings.KeyConflictContext
 import net.minecraftforge.common.MinecraftForge
-import net.minecraftforge.fml.common.Mod
+import net.minecraftforge.fml.client.registry.ClientRegistry
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import net.minecraftforge.fml.common.gameevent.InputEvent
 import net.minecraftforge.fml.common.gameevent.TickEvent
+import net.minecraftforge.fml.relauncher.Side
+import net.minecraftforge.fml.relauncher.SideOnly
 import org.ender_development.alltheoverlays.AllTheOverlays
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
+import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.lightoverlay.api.LightOverlayReloadEvent
 import org.ender_development.alltheoverlays.lightoverlay.api.LightRenderer
 import org.ender_development.alltheoverlays.lightoverlay.api.LightScanner
 import org.ender_development.alltheoverlays.utils.Utils
+import org.lwjgl.input.Keyboard
 
-@Mod.EventBusSubscriber
-object LightOverlayHandler {
-    private var enabled = AllTheOverlaysConfig.LIGHTLEVEL.onByDefault
-    var renderer: LightRenderer? = null
-    var scanner: LightScanner? = null
+@SideOnly(Side.CLIENT)
+class LightOverlayHandler {
+    companion object {
+        lateinit var toggleOverlay: KeyBinding
+        private var enabled = AllTheOverlaysConfig.LIGHTLEVEL.onByDefault
 
-    fun isEnabled(): Boolean = enabled
-
-    fun setEnabled(enabled: Boolean) {
-        if (LightOverlayHandler.enabled == enabled) return
-        if (enabled) reloadHandlerInternal() else scanner?.clear()
-        LightOverlayHandler.enabled = enabled
-        Utils.notifyPlayer("toggle_light_overlay", if (enabled) "on" else "off", Minecraft.getMinecraft().player)
+        fun init() {
+            toggleOverlay = KeyBinding("key.${Reference.MOD_ID}.toggle_light_overlay", KeyConflictContext.IN_GAME, Keyboard.KEY_F7, "key.categories.misc")
+            ClientRegistry.registerKeyBinding(toggleOverlay)
+            MinecraftForge.EVENT_BUS.register(LightOverlayHandler())
+        }
     }
 
-    @JvmStatic
+    private var renderer: LightRenderer? = null
+    private var scanner: LightScanner? = null
+
+    fun setEnabled(state: Boolean) {
+        if (enabled == state) return
+        if (state) reloadHandlerInternal() else scanner?.clear()
+        enabled = state
+        Utils.notifyPlayer("toggle_light_overlay", if (state) "on" else "off", Minecraft.getMinecraft().player)
+    }
+
+    @SubscribeEvent(receiveCanceled = true)
+    fun onKeyInput(event: InputEvent.KeyInputEvent) {
+        if (toggleOverlay.isPressed) setEnabled(!enabled)
+    }
+
     @SubscribeEvent
     fun renderWorldLastEvent(event: RenderWorldLastEvent) {
         if (!enabled || scanner == null) return
         renderer?.renderOverlays(scanner!!)
     }
 
-    @JvmStatic
     @SubscribeEvent
     fun onClientTick(event: TickEvent.ClientTickEvent) {
         val mc = Minecraft.getMinecraft()

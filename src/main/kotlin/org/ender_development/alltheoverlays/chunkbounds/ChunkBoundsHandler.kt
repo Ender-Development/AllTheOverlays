@@ -1,26 +1,44 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.chunkbounds
 
 import net.minecraft.client.Minecraft
+import net.minecraft.client.settings.KeyBinding
 import net.minecraftforge.client.event.RenderGameOverlayEvent
 import net.minecraftforge.client.event.RenderWorldLastEvent
+import net.minecraftforge.client.settings.KeyConflictContext
 import net.minecraftforge.common.MinecraftForge
+import net.minecraftforge.fml.client.registry.ClientRegistry
 import net.minecraftforge.fml.common.Loader
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import net.minecraftforge.fml.common.gameevent.InputEvent
 import net.minecraftforge.fml.common.gameevent.TickEvent
 import net.minecraftforge.fml.relauncher.Side
 import net.minecraftforge.fml.relauncher.SideOnly
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
+import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.utils.Utils
-import java.awt.Color
+import org.ender_development.alltheoverlays.utils.extensions.color
+import org.lwjgl.input.Keyboard
 
+@SideOnly(Side.CLIENT)
 class ChunkBoundsHandler(val cubicChunksLoaded: Boolean) {
     companion object {
         const val CHUNK_SIZE = 16
         const val REGION_SIZE = 32
 
-        var renderMode = AllTheOverlaysConfig.CHUNKBOUNDS.onByDefault
+        lateinit var toggleOverlay: KeyBinding
 
-        fun init() = MinecraftForge.EVENT_BUS.register(ChunkBoundsHandler(Loader.isModLoaded("cubicchunks")))
+        var renderMode = AllTheOverlaysConfig.CHUNKBOUNDS.defaultMode
+
+        fun init() {
+            toggleOverlay = KeyBinding("key.${Reference.MOD_ID}.toggle_chunk_overlay", KeyConflictContext.IN_GAME, Keyboard.KEY_F9, "key.categories.misc")
+            ClientRegistry.registerKeyBinding(toggleOverlay)
+            MinecraftForge.EVENT_BUS.register(ChunkBoundsHandler(Loader.isModLoaded("cubicchunks")))
+        }
 
         fun toggleMode() {
             val modes = RenderMode.entries
@@ -30,9 +48,13 @@ class ChunkBoundsHandler(val cubicChunksLoaded: Boolean) {
     }
 
     private val regionInfo = mutableListOf<String>()
-    private val previousRegion = IntArray(3)
+    private val previousRegion = IntArray(3, { Int.MAX_VALUE })
 
-    @SideOnly(Side.CLIENT)
+    @SubscribeEvent(receiveCanceled = true)
+    fun onKeyInput(event: InputEvent.KeyInputEvent) {
+        if (toggleOverlay.isPressed) toggleMode()
+    }
+
     @SubscribeEvent
     fun onRenderWorldLastEvent(event: RenderWorldLastEvent) {
         if (renderMode != RenderMode.NONE) ChunkBoundsRenderer.renderOverlays()
@@ -42,7 +64,13 @@ class ChunkBoundsHandler(val cubicChunksLoaded: Boolean) {
     fun onRenderGameOverlayEvent(event: RenderGameOverlayEvent.Post) {
         val mc = Minecraft.getMinecraft()
         if (regionInfo.isEmpty() || mc.gameSettings.showDebugInfo) return
-        regionInfo.forEach { mc.fontRenderer.drawStringWithShadow(it, 10f, regionInfo.indexOf(it) * 10f, Color.white.rgb) }
+        ChunkBoundsRenderer.renderRegionText(
+            AllTheOverlaysConfig.CHUNKBOUNDS.overlayOffsetX,
+            AllTheOverlaysConfig.CHUNKBOUNDS.overlayOffsetY,
+            AllTheOverlaysConfig.CHUNKBOUNDS.position,
+            regionInfo,
+            AllTheOverlaysConfig.CHUNKBOUNDS.edgeColor.color().rgb,
+        )
     }
 
     @SubscribeEvent
@@ -51,7 +79,7 @@ class ChunkBoundsHandler(val cubicChunksLoaded: Boolean) {
         if (event.phase != TickEvent.Phase.END || player == null) return
         if (renderMode != RenderMode.REGIONS) {
             regionInfo.clear()
-            previousRegion.fill(0)
+            previousRegion.fill(Int.MAX_VALUE)
             return
         }
 

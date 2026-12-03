@@ -1,12 +1,19 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.chunkbounds
 
 import net.minecraft.client.Minecraft
+import net.minecraft.client.gui.ScaledResolution
 import net.minecraft.client.renderer.GlStateManager
 import net.minecraft.client.renderer.Tessellator
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats
 import net.minecraft.util.ResourceLocation
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.Reference
+import org.ender_development.alltheoverlays.utils.enums.GuiPosition
 import org.ender_development.alltheoverlays.utils.extensions.color
 import org.lwjgl.opengl.GL11
 import java.awt.Color
@@ -15,6 +22,26 @@ import kotlin.math.min
 object ChunkBoundsRenderer {
     private val blank = ResourceLocation(Reference.MOD_ID, "textures/blank.png")
     private val render = Minecraft.getMinecraft().renderManager
+
+    fun renderRegionText(offsetX: Int, offsetY: Int, position: GuiPosition, text: List<String>, colorBorder: Int = Color.white.rgb, colorBackground: Int = Color.black.rgb, padding: Int = 4) {
+        val mc = Minecraft.getMinecraft()
+        val fontRenderer = mc.fontRenderer
+        val scaledResolution = ScaledResolution(mc)
+        val (x, y) = position.drawBox(
+            offsetX,
+            offsetY,
+            text.maxOf { fontRenderer.getStringWidth(it) + 2 * padding },
+            fontRenderer.FONT_HEIGHT * text.size + 2 * padding,
+            scaledResolution.scaledWidth,
+            scaledResolution.scaledHeight,
+            colorBorder,
+            colorBackground,
+        )
+        val yText = y + padding
+        text.forEach {
+            fontRenderer.drawStringWithShadow(it, (x + padding).toFloat(), yText + (text.indexOf(it) * fontRenderer.FONT_HEIGHT).toFloat(), colorBorder)
+        }
+    }
 
     fun renderOverlays() {
         val player = Minecraft.getMinecraft().player
@@ -64,7 +91,7 @@ object ChunkBoundsRenderer {
                 val (regionBorderZ0, regionBorderZ1) = (player.chunkCoordZ.floorDiv(ChunkBoundsHandler.REGION_SIZE) * regionBlocks).let { it to it + regionBlocks }
 
                 setColor(AllTheOverlaysConfig.CHUNKBOUNDS.gridColor.color())
-                renderGrid(regionBorderX0 - 0.005, regionBorderY0 - 0.005, regionBorderZ0 - 0.005, regionBorderX1 + 0.005, regionBorderY1 + 0.005, regionBorderZ1 + 0.005, 16.0);
+                renderGrid(regionBorderX0 - 0.005, regionBorderY0 - 0.005, regionBorderZ0 - 0.005, regionBorderX1 + 0.005, regionBorderY1 + 0.005, regionBorderZ1 + 0.005, 16.0)
             }
 
             else -> {}
@@ -98,8 +125,7 @@ object ChunkBoundsRenderer {
             buf.pos(bx, by, bz).endVertex()
         }
 
-        fun steps(from: Double, to: Double) =
-            generateSequence(from) { it + step }.takeWhile { it <= to }
+        fun steps(from: Double, to: Double) = generateSequence(from) { it + step }.takeWhile { it <= to }
 
         buf.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION)
 

@@ -5,18 +5,21 @@
 
 package org.ender_development.alltheoverlays
 
+import net.minecraftforge.fml.common.FMLCommonHandler
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.event.FMLInitializationEvent
 import net.minecraftforge.fml.common.event.FMLPreInitializationEvent
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import net.minecraftforge.fml.common.gameevent.TickEvent
 import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsHandler
-import org.ender_development.alltheoverlays.chunkbounds.ChunkInputHandler
-import org.ender_development.alltheoverlays.lightoverlay.LightInputHandler
+import org.ender_development.alltheoverlays.lightoverlay.LightOverlayHandler
 import org.ender_development.alltheoverlays.monitor.MonitorHandler
-import org.ender_development.alltheoverlays.monitor.network.TpsPing
+import org.ender_development.alltheoverlays.monitor.ServerStats
 import java.util.logging.Logger
+import kotlin.math.min
 
 @Mod(
     modid = Reference.MOD_ID,
@@ -33,16 +36,30 @@ object AllTheOverlays {
     @Mod.EventHandler
     fun preInit(event: FMLPreInitializationEvent) {
         // monitor
-        networkHandler.registerMessage(TpsPing.Handler::class.java, TpsPing::class.java, 0, Side.CLIENT)
+        networkHandler.registerMessage(ServerStats.Handler::class.java, ServerStats::class.java, 0, Side.CLIENT)
     }
 
     @Mod.EventHandler
     fun init(event: FMLInitializationEvent) {
         if (event.side == Side.CLIENT) {
-            MonitorHandler.init()
-            LightInputHandler.init()
-            ChunkBoundsHandler.init()
-            ChunkInputHandler.init()
+            if (AllTheOverlaysConfig.MONITOR.enabled) MonitorHandler.init()
+            if (AllTheOverlaysConfig.LIGHTLEVEL.enabled) LightOverlayHandler.init()
+            if (AllTheOverlaysConfig.CHUNKBOUNDS.enabled) ChunkBoundsHandler.init()
         }
+    }
+
+    private var counter = 0
+
+    @SubscribeEvent
+    fun onServerTick(event: TickEvent.ServerTickEvent) {
+        if (!AllTheOverlaysConfig.MONITOR.enabled || event.phase != TickEvent.Phase.END || counter++ < 10) return
+
+        val ticks = FMLCommonHandler.instance().minecraftServerInstance.tickTimeArray
+        val meanTick = (ticks.sumOf { it } / ticks.size) * 1.0E-6
+        val meanTps = min(1000.0 / meanTick, 20.0)
+        FMLCommonHandler.instance().minecraftServerInstance.playerList.players.forEach {
+            networkHandler.sendTo(ServerStats(meanTps, meanTick, it.ping), it)
+        }
+        counter = 0
     }
 }

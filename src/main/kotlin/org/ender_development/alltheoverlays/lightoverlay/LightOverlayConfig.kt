@@ -10,6 +10,11 @@ import net.minecraftforge.common.config.Config
 class LightOverlayConfig {
     @JvmField
     @Config.RequiresMcRestart
+    @Config.Comment("Should this feature be enabled?")
+    var enabled = true
+
+    @JvmField
+    @Config.RequiresMcRestart
     @Config.Comment("Should the overlay be shown by default?")
     var onByDefault = false
 

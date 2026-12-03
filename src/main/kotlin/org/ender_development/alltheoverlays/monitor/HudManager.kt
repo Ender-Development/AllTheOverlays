@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: LGPL-3.0-only
  */
 
-package org.ender_development.alltheoverlays.monitor.hud
+package org.ender_development.alltheoverlays.monitor
 
 import com.sun.management.OperatingSystemMXBean
 import net.minecraft.client.Minecraft

@@ -3,16 +3,15 @@
  * SPDX-License-Identifier: LGPL-3.0-only
  */
 
-package org.ender_development.alltheoverlays.monitor.network
+package org.ender_development.alltheoverlays.monitor
 
 import io.netty.buffer.ByteBuf
 import net.minecraft.client.Minecraft
 import net.minecraftforge.fml.common.network.simpleimpl.IMessage
 import net.minecraftforge.fml.common.network.simpleimpl.IMessageHandler
 import net.minecraftforge.fml.common.network.simpleimpl.MessageContext
-import org.ender_development.alltheoverlays.monitor.hud.HudManager
 
-class TpsPing(var tps: Double, var tick: Double, var ping: Int) : IMessage {
+class ServerStats(var tps: Double, var tick: Double, var ping: Int) : IMessage {
     constructor() : this(0.0, 0.0, 0)
 
     override fun fromBytes(buf: ByteBuf?) {
@@ -29,8 +28,8 @@ class TpsPing(var tps: Double, var tick: Double, var ping: Int) : IMessage {
         buf.writeInt(ping)
     }
 
-    class Handler : IMessageHandler<TpsPing, IMessage> {
-        override fun onMessage(message: TpsPing?, ctx: MessageContext?): IMessage? {
+    class Handler : IMessageHandler<ServerStats, IMessage> {
+        override fun onMessage(message: ServerStats?, ctx: MessageContext?): IMessage? {
             if (message == null) return message
             Minecraft.getMinecraft().addScheduledTask { HudManager.updateTpsPing(message.tps, message.tick, message.ping) }
             return null
