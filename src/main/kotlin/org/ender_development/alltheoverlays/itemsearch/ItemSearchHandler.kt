@@ -15,6 +15,8 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import net.minecraftforge.fml.common.gameevent.TickEvent
 import net.minecraftforge.fml.relauncher.Side
 import net.minecraftforge.fml.relauncher.SideOnly
+import org.ender_development.alltheoverlays.itemsearch.api.SlotHandler
+import org.ender_development.alltheoverlays.itemsearch.integration.MantleGui
 import org.lwjgl.input.Mouse
 
 @SideOnly(Side.CLIENT)
@@ -22,6 +24,7 @@ class ItemSearchHandler {
     companion object {
         fun init() {
             if (!Loader.isModLoaded("jei")) return
+            if (Loader.isModLoaded("mantle")) SlotHandler.addPosOverride(MantleGui())
             MinecraftForge.EVENT_BUS.register(ItemSearchHandler())
         }
     }

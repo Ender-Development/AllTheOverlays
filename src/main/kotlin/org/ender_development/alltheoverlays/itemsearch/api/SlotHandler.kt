@@ -16,7 +16,7 @@ object SlotHandler {
         overrides.add(slotPos)
     }
 
-    fun getViewSlot(container: GuiContainer, slot: Slot): ViewSlot = when {
+    fun getViewSlot(container: GuiContainer, slot: Slot): ViewSlot? = when {
         container is SlotPos -> (container as SlotPos).slot(container, slot)
         overrides.isNotEmpty() -> overrides.map { it.slot(container, slot) }.first()
         else -> DefaultSlotView(slot)

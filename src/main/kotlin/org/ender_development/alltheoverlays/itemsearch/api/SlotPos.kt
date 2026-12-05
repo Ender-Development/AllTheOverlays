@@ -9,5 +9,5 @@ import net.minecraft.client.gui.inventory.GuiContainer
 import net.minecraft.inventory.Slot
 
 interface SlotPos {
-    fun slot(gui: GuiContainer, slot: Slot): ViewSlot
+    fun slot(gui: GuiContainer, slot: Slot): ViewSlot?
 }
