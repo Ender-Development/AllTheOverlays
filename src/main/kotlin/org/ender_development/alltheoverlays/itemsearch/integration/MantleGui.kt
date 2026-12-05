@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.itemsearch.integration
 
 import net.minecraft.client.gui.inventory.GuiContainer
@@ -6,10 +11,10 @@ import org.ender_development.alltheoverlays.itemsearch.api.SlotPos
 import org.ender_development.alltheoverlays.itemsearch.api.ViewSlot
 import slimeknights.mantle.client.gui.GuiMultiModule
 
-class MantleGui: SlotPos {
+class MantleGui : SlotPos {
     override fun slot(gui: GuiContainer, slot: Slot): ViewSlot? = if (gui is GuiMultiModule) MantleSlotView(slot, gui) else null
 
-    class MantleSlotView(override val slot: Slot, val gui: GuiMultiModule): ViewSlot {
+    class MantleSlotView(override val slot: Slot, val gui: GuiMultiModule) : ViewSlot {
         override val search: Boolean
             get() = slot.inventory.sizeInventory > slot.slotIndex
 

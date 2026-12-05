@@ -98,7 +98,7 @@ object GuiRenderer {
     private fun checkSlots(gui: GuiContainer) {
         views = views?.apply { clear() } ?: HashBiMap.create()
         gui.inventorySlots.inventorySlots.forEach {
-            val wrapper = views!!.getOrPut(it) { ViewWrapper(SlotHandler.getViewSlot(gui, it)) }
+            val wrapper = views!!.getOrPut(it) { ViewWrapper(SlotHandler.getViewSlot(gui, it)!!) }
             wrapper?.enableOverlay = wrapper.viewSlot.search && !isItem(it.stack)
         }
     }
