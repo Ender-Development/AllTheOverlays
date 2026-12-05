@@ -20,7 +20,7 @@ gui.alltheoverlays.timeofday.dark=§8Dark§r
 msg.alltheoverlays.on=§aON
 msg.alltheoverlays.off=§cOFF
 
-msg.alltheoverlays.none=§7OFF
+msg.alltheoverlays.none=§cOFF
 msg.alltheoverlays.corners=§eCORNERS
 msg.alltheoverlays.grid=§bGRID
 msg.alltheoverlays.regions=§dREGIONS
