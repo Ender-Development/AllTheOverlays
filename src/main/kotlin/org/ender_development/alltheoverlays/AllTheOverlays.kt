@@ -14,12 +14,12 @@ import net.minecraftforge.fml.common.gameevent.TickEvent
 import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
-import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsHandler
-import org.ender_development.alltheoverlays.itemsearch.ItemSearchHandler
-import org.ender_development.alltheoverlays.lightoverlay.LightOverlayHandler
-import org.ender_development.alltheoverlays.monitor.MonitorHandler
-import org.ender_development.alltheoverlays.monitor.ServerStats
-import org.ender_development.alltheoverlays.timeofday.TimeOfDayHandler
+import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
+import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchHandler
+import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayHandler
+import org.ender_development.alltheoverlays.features.monitor.MonitorHandler
+import org.ender_development.alltheoverlays.features.monitor.ServerStats
+import org.ender_development.alltheoverlays.features.timeofday.TimeOfDayHandler
 import java.util.logging.Logger
 import kotlin.math.min
 

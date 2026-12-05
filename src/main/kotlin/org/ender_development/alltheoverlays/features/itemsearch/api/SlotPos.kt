@@ -1,0 +1,13 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
+package org.ender_development.alltheoverlays.features.itemsearch.api
+
+import net.minecraft.client.gui.inventory.GuiContainer
+import net.minecraft.inventory.Slot
+
+interface SlotPos {
+    fun slot(gui: GuiContainer, slot: Slot): ViewSlot?
+}

@@ -10,11 +10,11 @@ import net.minecraftforge.common.config.ConfigManager
 import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
-import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsConfig
-import org.ender_development.alltheoverlays.itemsearch.ItemSearchConfig
-import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
-import org.ender_development.alltheoverlays.monitor.MonitorConfig
-import org.ender_development.alltheoverlays.timeofday.TimeOfDayConfig
+import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
+import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchConfig
+import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayConfig
+import org.ender_development.alltheoverlays.features.monitor.MonitorConfig
+import org.ender_development.alltheoverlays.features.timeofday.TimeOfDayConfig
 
 @Config(modid = Reference.MOD_ID, name = Reference.MOD_ID, category = "")
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
