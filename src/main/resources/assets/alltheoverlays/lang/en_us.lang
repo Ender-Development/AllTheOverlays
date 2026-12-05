@@ -9,6 +9,14 @@ gui.alltheoverlays.display.ram=RAM: %d
 gui.alltheoverlays.display.cpu=CPU: %d%%
 gui.alltheoverlays.display.vram=VRAM: %d
 
+gui.alltheoverlays.timeofday.text=Day %s, %s (%s)
+gui.alltheoverlays.timeofday.am=AM
+gui.alltheoverlays.timeofday.pm=PM
+gui.alltheoverlays.timeofday.day=§eDay§r
+gui.alltheoverlays.timeofday.night=§8Night§r
+gui.alltheoverlays.timeofday.light=§eLight§r
+gui.alltheoverlays.timeofday.dark=§8Dark§r
+
 msg.alltheoverlays.on=§aON
 msg.alltheoverlays.off=§cOFF
 
@@ -33,3 +41,5 @@ config.alltheoverlays.chunk=Chunk Border Overlay
 config.alltheoverlays.chunk.tooltip=Toggleable chunk overlay with additional modes
 config.alltheoverlays.item=JEI / HEI Item Search
 config.alltheoverlays.item.tooltip=Use JEI / HEI textbox to search in containers
+config.alltheoverlays.timeofday=Time of Day Overlay
+config.alltheoverlays.timeofday.tooltip=World time and day counter

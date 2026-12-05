@@ -19,6 +19,7 @@ import org.ender_development.alltheoverlays.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayHandler
 import org.ender_development.alltheoverlays.monitor.MonitorHandler
 import org.ender_development.alltheoverlays.monitor.ServerStats
+import org.ender_development.alltheoverlays.timeofday.TimeOfDayHandler
 import java.util.logging.Logger
 import kotlin.math.min
 
@@ -48,6 +49,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.LIGHTLEVEL.enabled) LightOverlayHandler.init()
             if (AllTheOverlaysConfig.CHUNKBOUNDS.enabled) ChunkBoundsHandler.init()
             if (AllTheOverlaysConfig.ITEMSEARCH.enabled) ItemSearchHandler.init()
+            if (AllTheOverlaysConfig.TIMEOFDAY.enabled) TimeOfDayHandler.init()
         }
     }
 

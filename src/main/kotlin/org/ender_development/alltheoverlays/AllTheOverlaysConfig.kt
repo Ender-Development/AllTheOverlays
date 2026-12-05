@@ -14,6 +14,7 @@ import org.ender_development.alltheoverlays.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.monitor.MonitorConfig
+import org.ender_development.alltheoverlays.timeofday.TimeOfDayConfig
 
 @Config(modid = Reference.MOD_ID, name = Reference.MOD_ID, category = "")
 @Mod.EventBusSubscriber(modid = Reference.MOD_ID)
@@ -45,4 +46,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.item")
     @Config.Comment("Use JEI / HEI textbox to search in containers")
     val ITEMSEARCH = ItemSearchConfig()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.timeofday")
+    @Config.Comment("World time and day counter")
+    val TIMEOFDAY = TimeOfDayConfig()
 }
