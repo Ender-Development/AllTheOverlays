@@ -32,6 +32,8 @@ open class LightScannerVanilla : LightScannerBase() {
         }
     }
 
+    override fun canDisplayLightLevel(pos: BlockPos, world: World): Boolean = world.getBlockState(pos).block == Blocks.AIR && world.getBlockState(pos.down()).block != Blocks.AIR
+
     private fun checkCollision(pos: BlockPos, world: World): Boolean {
         val state = world.getBlockState(pos)
         val bb = TEST_BB.offset(pos.x.toDouble(), pos.y.toDouble(), pos.z.toDouble())

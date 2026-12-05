@@ -13,5 +13,6 @@ interface LightScanner {
     fun update(player: EntityPlayer)
     fun clear()
     fun getLightModes(): List<Pair<BlockPos, RenderType>>
+    fun getScanPositions(): List<BlockPos>
     fun shouldCheck(pos: BlockPos, world: World): Boolean
 }

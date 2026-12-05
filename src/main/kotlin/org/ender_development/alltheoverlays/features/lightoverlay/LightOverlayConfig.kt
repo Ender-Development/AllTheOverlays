@@ -6,6 +6,7 @@
 package org.ender_development.alltheoverlays.features.lightoverlay
 
 import net.minecraftforge.common.config.Config
+import org.ender_development.alltheoverlays.utils.enums.TextColor
 
 class LightOverlayConfig {
     @JvmField
@@ -43,6 +44,10 @@ class LightOverlayConfig {
     var saveLevel = 8
 
     @JvmField
+    @Config.Comment("Should the cross on top of each block be displayed?")
+    var showCross = true
+
+    @JvmField
     @Config.Comment("Color the X that marks 'Spawns always possible'. Format: #RRGGBBAA")
     var spawnAlwaysColor = "#FF0000FF"
 
@@ -53,4 +58,20 @@ class LightOverlayConfig {
     @JvmField
     @Config.Comment("Line width for spawn indication")
     var spawnLineWidth = 2f
+
+    @JvmField
+    @Config.Comment("Should the actual light level (0 - 15) be displayed?")
+    var showLightLevel = true
+
+    @JvmField
+    @Config.Comment("Light level text color - spawns not possible")
+    var lightLevelTextSafe = TextColor.GREEN
+
+    @JvmField
+    @Config.Comment("Light level text color - spawns possible at night")
+    var lightLevelTextNight = TextColor.YELLOW
+
+    @JvmField
+    @Config.Comment("Light level text color - spawns always possible")
+    var lightLevelTextAlways = TextColor.RED
 }

@@ -13,6 +13,7 @@ import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import kotlin.math.floor
 
 abstract class LightScannerBase : LightScanner {
+    protected val blockCache = mutableListOf<BlockPos>()
     protected val overlayCache = mutableListOf<Pair<BlockPos, RenderType>>()
 
     override fun update(player: EntityPlayer) {
@@ -20,7 +21,7 @@ abstract class LightScannerBase : LightScanner {
         val py = floor(player.posY).toInt()
         val pz = floor(player.posZ).toInt()
 
-        overlayCache.clear()
+        clear()
         val vertical = py - AllTheOverlaysConfig.LIGHTLEVEL.downRange..py + AllTheOverlaysConfig.LIGHTLEVEL.upRange
         val range = -AllTheOverlaysConfig.LIGHTLEVEL.horizontalRange..AllTheOverlaysConfig.LIGHTLEVEL.horizontalRange
         range.forEach { xOrigin ->
@@ -28,6 +29,7 @@ abstract class LightScannerBase : LightScanner {
                 if (!shouldCheck(BlockPos(px + xOrigin, py, pz + zOrigin), player.world)) return@forEach
                 vertical.forEach { yOrigin ->
                     val pos = BlockPos(px + xOrigin, yOrigin, pz + zOrigin)
+                    if (canDisplayLightLevel(pos, player.world)) blockCache.add(pos)
                     val mode = getSpawnModeAt(pos, player.world)
                     if (mode != RenderType.NONE) overlayCache.add(pos to mode)
                 }
@@ -35,7 +37,12 @@ abstract class LightScannerBase : LightScanner {
         }
     }
 
-    override fun clear() = overlayCache.clear()
+    override fun clear() {
+        blockCache.clear()
+        overlayCache.clear()
+    }
+
+    override fun getScanPositions(): List<BlockPos> = blockCache
 
     override fun getLightModes(): List<Pair<BlockPos, RenderType>> = overlayCache
 
@@ -46,4 +53,6 @@ abstract class LightScannerBase : LightScanner {
     }
 
     abstract fun getSpawnModeAt(pos: BlockPos, world: World): RenderType
+
+    abstract fun canDisplayLightLevel(pos: BlockPos, world: World): Boolean
 }

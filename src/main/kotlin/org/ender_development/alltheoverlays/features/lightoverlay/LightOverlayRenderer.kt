@@ -11,11 +11,14 @@ import net.minecraft.client.renderer.Tessellator
 import net.minecraft.client.renderer.vertex.DefaultVertexFormats
 import net.minecraft.util.ResourceLocation
 import net.minecraft.util.math.BlockPos
+import net.minecraft.util.text.TextFormatting
+import net.minecraft.world.EnumSkyBlock
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.features.lightoverlay.api.LightRenderer
 import org.ender_development.alltheoverlays.features.lightoverlay.api.LightScanner
 import org.ender_development.alltheoverlays.features.lightoverlay.api.RenderType
+import org.ender_development.alltheoverlays.utils.Utils
 import org.ender_development.alltheoverlays.utils.extensions.color
 import org.lwjgl.opengl.GL11
 import java.awt.Color
@@ -37,6 +40,7 @@ class LightOverlayRenderer : LightRenderer {
             val renderer = tessellator.buffer
 
             renderer.begin(GL11.GL_LINES, DefaultVertexFormats.POSITION_COLOR)
+
             listOf(
                 x0 to z0,
                 x1 to z1,
@@ -45,9 +49,27 @@ class LightOverlayRenderer : LightRenderer {
             ).forEach { renderer.pos(it.first, y, it.second).color(color.red, color.green, color.blue, color.alpha).endVertex() }
             tessellator.draw()
         }
+
+        fun drawLightLevel(pos: BlockPos) {
+            val world = Minecraft.getMinecraft().world
+            val ll = world.getLightFor(EnumSkyBlock.BLOCK, pos).toString()
+            val color = when {
+                world.getLightFor(EnumSkyBlock.BLOCK, pos) >= AllTheOverlaysConfig.LIGHTLEVEL.saveLevel -> AllTheOverlaysConfig.LIGHTLEVEL.lightLevelTextSafe
+                world.getLightFor(EnumSkyBlock.SKY, pos) >= AllTheOverlaysConfig.LIGHTLEVEL.saveLevel -> AllTheOverlaysConfig.LIGHTLEVEL.lightLevelTextNight
+                else -> AllTheOverlaysConfig.LIGHTLEVEL.lightLevelTextAlways
+            }
+            Utils.drawNamePlate(
+                "${color.mcColor}$ll${TextFormatting.RESET}",
+                pos.x + .5,
+                pos.y + .3,
+                pos.z + .5,
+            )
+        }
     }
 
     override fun renderOverlays(scanner: LightScanner) {
+        if (AllTheOverlaysConfig.LIGHTLEVEL.showLightLevel) scanner.getScanPositions().forEach { drawLightLevel(it) }
+        if (!AllTheOverlaysConfig.LIGHTLEVEL.showCross) return
         Minecraft.getMinecraft().renderEngine.bindTexture(texture)
         GlStateManager.pushMatrix()
         GL11.glLineWidth(AllTheOverlaysConfig.LIGHTLEVEL.spawnLineWidth)
@@ -60,7 +82,6 @@ class LightOverlayRenderer : LightRenderer {
                 RenderType.ALWAYS -> renderCross(it.first, AllTheOverlaysConfig.LIGHTLEVEL.spawnAlwaysColor.color())
             }
         }
-
         GlStateManager.popMatrix()
     }
 }
