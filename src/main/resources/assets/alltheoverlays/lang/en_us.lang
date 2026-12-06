@@ -43,3 +43,5 @@ config.alltheoverlays.item=JEI / HEI Item Search
 config.alltheoverlays.item.tooltip=Use JEI / HEI textbox to search in containers
 config.alltheoverlays.timeofday=Time of Day Overlay
 config.alltheoverlays.timeofday.tooltip=World time and day counter
+config.alltheoverlays.modnametooltip=Mod Name Tooltip
+config.alltheoverlays.modnametooltip.tooltip=Add the mod name to the tooltip

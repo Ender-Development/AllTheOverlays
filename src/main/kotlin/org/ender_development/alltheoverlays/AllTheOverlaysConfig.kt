@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayConfig
+import org.ender_development.alltheoverlays.features.modnametooltip.ModNameConfig
 import org.ender_development.alltheoverlays.features.monitor.MonitorConfig
 import org.ender_development.alltheoverlays.features.timeofday.TimeOfDayConfig
 
@@ -51,4 +52,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.timeofday")
     @Config.Comment("World time and day counter")
     val TIMEOFDAY = TimeOfDayConfig()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.modnametooltip")
+    @Config.Comment("Add the mod name to the tooltip")
+    val MODNAMETOOLTIP = ModNameConfig()
 }

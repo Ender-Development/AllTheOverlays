@@ -17,6 +17,7 @@ import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayHandler
+import org.ender_development.alltheoverlays.features.modnametooltip.ModNameHandler
 import org.ender_development.alltheoverlays.features.monitor.MonitorHandler
 import org.ender_development.alltheoverlays.features.monitor.ServerStats
 import org.ender_development.alltheoverlays.features.timeofday.TimeOfDayHandler
@@ -50,6 +51,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.CHUNKBOUNDS.enabled) ChunkBoundsHandler.init()
             if (AllTheOverlaysConfig.ITEMSEARCH.enabled) ItemSearchHandler.init()
             if (AllTheOverlaysConfig.TIMEOFDAY.enabled) TimeOfDayHandler.init()
+            if (AllTheOverlaysConfig.MODNAMETOOLTIP.enabled) ModNameHandler.init()
         }
     }
 
