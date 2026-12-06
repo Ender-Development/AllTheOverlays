@@ -15,9 +15,29 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 
 ### Miscellaneous
 
+## [0.2.0] - 2026-12-06
+
+### Additions
+
+- mod name tooltip
+- actual light level to light level overlay
+- time of day overlay
+- handle mantle guiContainer in item search
+
+### Bugfixes
+
+- chunk overlay off color code
+- nullable SlotHandler#getSlot
+
+### Miscellaneous
+
+- update README.md
+- refactor project structure
+
 ## [0.1.0] - 20XX-XX-XX
 
 _Initial release._
 
-[Unreleased]: https://github.com/Ender-Development/AllTheOverlays/compare/0.1.0...HEAD
+[Unreleased]: https://github.com/Ender-Development/AllTheOverlays/compare/0.2.0...HEAD
+[0.2.0]: https://github.com/Ender-Development/AllTheOverlays/compare/0.1.0...0.2.0
 [0.1.0]: https://github.com/Ender-Development/AllTheOverlays/commits/0.1.0
