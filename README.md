@@ -63,14 +63,21 @@ This mod contains multiple rewrites of previously released mods as well as new a
 - [More Overlays](https://www.curseforge.com/minecraft/mc-mods/more-overlays)
   - fix offset in region overlay
   - fix rendering issues in container search
+  - show the actual light level per block
 - [Performance Monitoring Enhancer](https://www.curseforge.com/minecraft/mc-mods/performance-monitoring-enhancer)
   - configuration through forge setting menu
   - tweak order of shown fields
   - fix fluctuating tps report
   - fix method to obtain server tps, based on the forge tps command
+- [RandomTweaks](https://www.curseforge.com/minecraft/mc-mods/randomtweaks) (Time of day overlay)
+- [Mod Name Tooltip](https://www.curseforge.com/minecraft/mc-mods/mod-name-tooltip)
+  - option to mimic JEI / HEI
+
+I already have plans for more:
+- MPUtils, CustomUI, Classic Bar, ...
 - [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' and 'Controlling' implementation)
 
-More to come!
+More to come! Also note that no code was taken from any of the above listed mods. They just function as reference so you know what to expect from this mod.
 <!---freshmark /description -->
 <!-- modrinth_exclude.start -->
 <!---freshmark partnership
