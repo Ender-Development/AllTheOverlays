@@ -17,6 +17,18 @@ gui.alltheoverlays.timeofday.night=§8Night§r
 gui.alltheoverlays.timeofday.light=§eLight§r
 gui.alltheoverlays.timeofday.dark=§8Dark§r
 
+gui.alltheoverlays.controls.show.conflicts=Show Conflicts
+gui.alltheoverlays.controls.show.none=Show Unbound
+gui.alltheoverlays.controls.show.all=Show All
+gui.alltheoverlays.controls.sort.default=Default
+gui.alltheoverlays.controls.sort.az=A->Z
+gui.alltheoverlays.controls.sort.za=Z->A
+gui.alltheoverlays.controls.togglefree=Toggle Free
+gui.alltheoverlays.controls.category=Category
+gui.alltheoverlays.controls.key=Key
+gui.alltheoverlays.controls.search=Search
+gui.alltheoverlays.controls.button=Button %s
+
 msg.alltheoverlays.on=§aON
 msg.alltheoverlays.off=§cOFF
 
@@ -45,3 +57,5 @@ config.alltheoverlays.timeofday=Time of Day Overlay
 config.alltheoverlays.timeofday.tooltip=World time and day counter
 config.alltheoverlays.modnametooltip=Mod Name Tooltip
 config.alltheoverlays.modnametooltip.tooltip=Add the mod name to the tooltip
+config.alltheoverlays.controls=Settings GUI and Controls
+config.alltheoverlays.controls.tooltip=Improved Keybind GUI and various Menu tweaks

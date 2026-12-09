@@ -5,6 +5,7 @@
 
 package org.ender_development.alltheoverlays.utils.extensions
 
+import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.I18n
 import net.minecraftforge.fml.common.FMLCommonHandler
 import org.ender_development.alltheoverlays.Reference
@@ -25,4 +26,13 @@ fun String.translate(vararg format: Any): String = if (FMLCommonHandler.instance
     net.minecraft.util.text.translation.I18n.translateToLocalFormatted(this, *format)
 } else {
     I18n.format(this, *format)
+}
+
+/**
+ * When providing a [Minecraft] instance you get the width of the string rendered, otherwise it returns [String.length].
+ */
+fun String.renderWidth(mc: Minecraft? = null): Int = if (FMLCommonHandler.instance().effectiveSide.isServer || mc == null) {
+    this.length
+} else {
+    mc.fontRenderer.getStringWidth(this)
 }

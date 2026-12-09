@@ -61,4 +61,12 @@ object Utils {
         GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F)
         GlStateManager.popMatrix()
     }
+
+    val isOptifineInstalled: Boolean
+        get() = try {
+            Class.forName("optifine.Installer", false, this.javaClass.classLoader)
+            true
+        } catch (_: ClassNotFoundException) {
+            false
+        }
 }
