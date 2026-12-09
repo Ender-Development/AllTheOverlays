@@ -69,15 +69,22 @@ This mod contains multiple rewrites of previously released mods as well as new a
   - tweak order of shown fields
   - fix fluctuating tps report
   - fix method to obtain server tps, based on the forge tps command
-- [RandomTweaks](https://www.curseforge.com/minecraft/mc-mods/randomtweaks) (Time of day overlay)
+- [RandomTweaks](https://www.curseforge.com/minecraft/mc-mods/randomtweaks)
+  - Time of day overlay
+  - Master volume slider in main options gui
 - [Mod Name Tooltip](https://www.curseforge.com/minecraft/mc-mods/mod-name-tooltip)
   - option to mimic JEI / HEI
+- [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks)
+  - new options to disable realms, auto-jump, touch-control
+  - option to force uncap fps and change max render distance
+  - improved controls GUI
+    - 'toggle free' now shows a keyboard instead of plain list 
 
 I already have plans for more:
 - MPUtils, CustomUI, Classic Bar, ...
-- [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' and 'Controlling' implementation)
+- [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' implementation)
 
-More to come! Also note that no code was taken from any of the above listed mods. They just function as reference so you know what to expect from this mod.
+More to come! Also note that no code was taken from any of the above listed mods. They just function as reference so you know what to expect from this mod.The reason is that I rewrote all the functionality in Kotlin to improve my skills with this language as well as practicing rendering things. God, I hate rendering stuff!
 <!---freshmark /description -->
 <!-- modrinth_exclude.start -->
 <!---freshmark partnership
