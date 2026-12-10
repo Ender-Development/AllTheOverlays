@@ -15,6 +15,13 @@ Try to follow the [Common Changelog](https://common-changelog.org/) conventions.
 
 ### Miscellaneous
 
+## [2.5.2] - 2026-12-10
+
+### Bugfixes
+
+- default CHANGELOG.md
+- crash when using BetterConfig
+
 ## [2.5.1] - 2026-12-03
 
 ### Additions
@@ -452,7 +459,8 @@ _The major refactor_
 - move functionality to `build.gradle.kts`
 - updated RFG to 2.0.6
 
-[Unreleased]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.5.1...HEAD
+[Unreleased]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.5.2...HEAD
+[2.5.2]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.5.1...2.5.2
 [2.5.1]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.5.0...2.5.1
 [2.5.0]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.5...2.5.0
 [2.4.5]: https://github.com/Ender-Development/EnderDevelopmentTemplate/compare/2.4.4...2.4.5

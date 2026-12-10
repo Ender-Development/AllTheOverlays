@@ -1,4 +1,4 @@
-// v2.5.1
+// v2.5.2
 
 // =====================================================================================
 //  BUILDSCRIPT-MANAGED FILE: DO NOT EDIT
@@ -403,7 +403,7 @@ val modDependencies =
         ModDependency("mixin-booter", featMixins.enabled, ""),
         ModDependency("assetmover", props.flag("use_assetmover", false), libs.assetmover.get().toCord()),
         ModDependency("configanytime", props.flag("use_configanytime", false) || featKotlin.catalyx, libs.configanytime.get().toCord()),
-        ModDependency("better-config", props.flag("use_betterconfig", false), libs.betterconfig.get().toCord()),
+        ModDependency("better-config", props.flag("use_betterconfig", false), "D#${libs.betterconfig.get().toCord()}"),
         ModDependency("crafttweaker", props.flag("use_crafttweaker", false), "", optional = true),
         ModDependency("groovyscript", props.flag("use_groovyscript", false), libs.groovyscript.get().toCord(), optional = true),
         ModDependency("forgelin-continuous", featKotlin.forgelinContinuous, "T#io.github.chaosunity.forgelin:Forgelin-Continuous:${libs.versions.kotlin.get()}.0"),
