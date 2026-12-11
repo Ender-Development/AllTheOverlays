@@ -61,7 +61,7 @@ class TimeOfDayHandler {
     }
 
     private fun shouldHide(): Boolean = when {
-        hide || mc.world == null || !Minecraft.isGuiEnabled() || mc.currentScreen is GuiChat -> true
+        hide || mc.world == null || !Minecraft.isGuiEnabled() || mc.currentScreen is GuiChat || mc.gameSettings.showDebugInfo -> true
         !AllTheOverlaysConfig.TIMEOFDAY.showInGui && mc.currentScreen != null -> true
         !AllTheOverlaysConfig.TIMEOFDAY.showWithoutDaylightCycle && !mc.world.gameRules.getBoolean("doDaylightCycle") -> true
         else -> AllTheOverlaysConfig.TIMEOFDAY.showInAdventureMode && mc.world.worldInfo.gameType == GameType.ADVENTURE
