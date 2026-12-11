@@ -23,5 +23,9 @@ enum class TextColor(val mcColor: TextFormatting) {
     RED(TextFormatting.RED),
     LIGHT_PURPLE(TextFormatting.LIGHT_PURPLE),
     YELLOW(TextFormatting.YELLOW),
-    WHITE(TextFormatting.WHITE),
+    WHITE(TextFormatting.WHITE);
+
+    companion object {
+        fun contains(string: String): Boolean = entries.map { it.name.lowercase() }.any { string == it }
+    }
 }

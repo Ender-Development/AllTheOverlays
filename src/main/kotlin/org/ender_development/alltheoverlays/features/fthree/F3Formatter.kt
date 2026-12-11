@@ -1,12 +1,14 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.features.fthree
 
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap
 import it.unimi.dsi.fastutil.objects.ObjectArrayList
 
-class FthreeFormatter(
-    private val drop: (String) -> Boolean,
-    private val format: (String) -> String
-) {
+class F3Formatter(private val drop: (String) -> Boolean, private val format: (String) -> String) {
     private var cur = Object2ObjectOpenHashMap<String, String>(512)
     private var prev = Object2ObjectOpenHashMap<String, String>(512)
 
@@ -20,7 +22,7 @@ class FthreeFormatter(
         valid = false
     }
 
-    inline fun render(lines: List<String>, draw: (String) -> Unit) = resolve(lines).let { it.indices.forEach { i -> draw(it[i]) } }
+    inline fun render(lines: List<String>, draw: (IndexedValue<String>) -> Unit) = resolve(lines).let { it.indices.forEach { i -> draw(IndexedValue(i, it[i])) } }
 
     fun resolve(lines: List<String>): List<String> {
         if (valid && sameAsLast(lines)) return out
@@ -41,7 +43,8 @@ class FthreeFormatter(
             if (f != DROPPED) out.add(f)
         }
 
-        lastInput.clear(); lastInput.addAll(lines)
+        lastInput.clear()
+        lastInput.addAll(lines)
         valid = true
         return out
     }
@@ -49,6 +52,6 @@ class FthreeFormatter(
     private fun sameAsLast(lines: List<String>): Boolean = lines.size == lastInput.size && lines.withIndex().none { (i, element) -> element != lastInput[i] }
 
     private companion object {
-        const val DROPPED: String = "dropped"
+        const val DROPPED = "dropped"
     }
 }

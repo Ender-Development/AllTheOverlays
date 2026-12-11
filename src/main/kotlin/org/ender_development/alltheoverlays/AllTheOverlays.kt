@@ -16,6 +16,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
 import org.ender_development.alltheoverlays.features.controlling.ControlsHandler
+import org.ender_development.alltheoverlays.features.fthree.F3Handler
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayHandler
 import org.ender_development.alltheoverlays.features.modnametooltip.ModNameHandler
@@ -54,6 +55,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.TIMEOFDAY.enabled) TimeOfDayHandler.init()
             if (AllTheOverlaysConfig.MODNAMETOOLTIP.enabled) ModNameHandler.init()
             if (AllTheOverlaysConfig.CONTROLS.enabled) ControlsHandler.init()
+            if (AllTheOverlaysConfig.F3MENU.enabled) F3Handler.init()
         }
     }
 

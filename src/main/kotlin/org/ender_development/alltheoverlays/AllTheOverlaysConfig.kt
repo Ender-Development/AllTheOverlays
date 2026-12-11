@@ -12,6 +12,7 @@ import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.features.controlling.ControlsConfig
+import org.ender_development.alltheoverlays.features.fthree.F3Config
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.features.modnametooltip.ModNameConfig
@@ -63,4 +64,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.controls")
     @Config.Comment("Improved Keybind GUI and various Menu tweaks")
     val CONTROLS = ControlsConfig()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.f3menu")
+    @Config.Comment("Hide and format the F3 debug-screen")
+    val F3MENU = F3Config()
 }

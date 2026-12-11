@@ -59,3 +59,7 @@ config.alltheoverlays.modnametooltip=Mod Name Tooltip
 config.alltheoverlays.modnametooltip.tooltip=Add the mod name to the tooltip
 config.alltheoverlays.controls=Settings GUI and Controls
 config.alltheoverlays.controls.tooltip=Improved Keybind GUI and various Menu tweaks
+config.alltheoverlays.f3menu=F3 Debug Overlay
+config.alltheoverlays.f3menu.tooltip=Hide and format the F3 debug-screen
+alltheoverlays.f3menu.sectioncolor=Define what sections should be color coded
+alltheoverlays.f3menu.sectiondisable=Define what section should be hidden
