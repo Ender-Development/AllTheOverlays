@@ -12,7 +12,7 @@ import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.features.controlling.ControlsConfig
-import org.ender_development.alltheoverlays.features.fthree.F3Config
+import org.ender_development.alltheoverlays.features.f3.F3Config
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayConfig
 import org.ender_development.alltheoverlays.features.modnametooltip.ModNameConfig

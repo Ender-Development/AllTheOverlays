@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: LGPL-3.0-only
  */
 
-package org.ender_development.alltheoverlays.features.fthree
+package org.ender_development.alltheoverlays.features.f3
 
 import net.minecraftforge.common.config.Config
 

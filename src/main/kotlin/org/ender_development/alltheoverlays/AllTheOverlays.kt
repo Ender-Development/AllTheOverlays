@@ -16,7 +16,7 @@ import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
 import org.ender_development.alltheoverlays.features.controlling.ControlsHandler
-import org.ender_development.alltheoverlays.features.fthree.F3Handler
+import org.ender_development.alltheoverlays.features.f3.F3Handler
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayHandler
 import org.ender_development.alltheoverlays.features.modnametooltip.ModNameHandler

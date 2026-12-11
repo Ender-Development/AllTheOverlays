@@ -1,4 +1,4 @@
-package org.ender_development.alltheoverlays.features.fthree
+package org.ender_development.alltheoverlays.features.f3
 
 import net.minecraft.client.Minecraft
 import net.minecraft.client.gui.FontRenderer
