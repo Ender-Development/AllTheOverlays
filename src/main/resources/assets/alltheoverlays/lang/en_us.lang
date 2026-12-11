@@ -63,3 +63,5 @@ config.alltheoverlays.f3menu=F3 Debug Overlay
 config.alltheoverlays.f3menu.tooltip=Hide and format the F3 debug-screen
 alltheoverlays.f3menu.sectioncolor=Define what sections should be color coded
 alltheoverlays.f3menu.sectiondisable=Define what section should be hidden
+
+options.alltheoverlays.foveffectscale=FOV Effect Scale:

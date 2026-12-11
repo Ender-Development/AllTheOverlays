@@ -44,10 +44,16 @@ class ControlsConfig {
     @JvmField
     @Config.RequiresWorldRestart
     @Config.Comment("Override the max render distance a player can set")
+    @Config.RangeInt(min = 2, max = Int.MAX_VALUE)
     var overrideRenderDistance = 32
 
     @JvmField
     @Config.RequiresWorldRestart
     @Config.Comment("Disable Vsync and uncap FPS")
     var uncapFps = true
+
+    @JvmField
+    @Config.Comment("Multiplier for FOV effects. Can also be changed via slider in video settings.")
+    @Config.RangeDouble(min = 0.0, max = 1.0)
+    var fovEffectScale = 1.0
 }
