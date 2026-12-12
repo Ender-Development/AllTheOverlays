@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.features.biomecolornoise
 
 /**
@@ -22,7 +27,7 @@ package org.ender_development.alltheoverlays.features.biomecolornoise
  *
  *   @param[seed] Seed to use
  */
-@Suppress("UNUSED_VALUE")
+@Suppress("UNUSED")
 class OpenSimplexNoise(seed: Long = 0L) {
     private var perm: IntArray
     private var permGradIndex3D = IntArray(256)
@@ -86,21 +91,21 @@ class OpenSimplexNoise(seed: Long = 0L) {
         val yb = ysb + squishOffset
 
         //Compute grid coordinates relative to rhombus origin.
-        val xins = xs - xsb
-        val yins = ys - ysb
+        val xIns = xs - xsb
+        val yIns = ys - ysb
 
         //Sum those together to get a value that determines which region we're in.
-        val inSum = xins + yins
+        val inSum = xIns + yIns
 
         //Positions relative to origin point.
         var dx0 = x - xb
         var dy0 = y - yb
 
-        //We'll be defining these inside the next block and using them afterwards.
-        val dx_ext: Double
-        val dy_ext: Double
-        val xsv_ext: Int
-        val ysv_ext: Int
+        //We'll be defining these inside the next block and using them afterward.
+        val dxExt: Double
+        val dyExt: Double
+        val xsvExt: Int
+        val ysvExt: Int
 
         var value = 0.0
 
@@ -123,44 +128,44 @@ class OpenSimplexNoise(seed: Long = 0L) {
         }
 
         if (inSum <= 1) { //We're inside the triangle (2-Simplex) at (0,0)
-            val zins = 1 - inSum
-            if (zins > xins || zins > yins) { //(0,0) is one of the closest two triangular vertices
-                if (xins > yins) {
-                    xsv_ext = xsb + 1
-                    ysv_ext = ysb - 1
-                    dx_ext = dx0 - 1
-                    dy_ext = dy0 + 1
+            val zIns = 1 - inSum
+            if (zIns > xIns || zIns > yIns) { //(0,0) is one of the closest two triangular vertices
+                if (xIns > yIns) {
+                    xsvExt = xsb + 1
+                    ysvExt = ysb - 1
+                    dxExt = dx0 - 1
+                    dyExt = dy0 + 1
                 } else {
-                    xsv_ext = xsb - 1
-                    ysv_ext = ysb + 1
-                    dx_ext = dx0 + 1
-                    dy_ext = dy0 - 1
+                    xsvExt = xsb - 1
+                    ysvExt = ysb + 1
+                    dxExt = dx0 + 1
+                    dyExt = dy0 - 1
                 }
             } else { //(1,0) and (0,1) are the closest two vertices.
-                xsv_ext = xsb + 1
-                ysv_ext = ysb + 1
-                dx_ext = dx0 - 1 - 2 * SQUISH_CONSTANT_2D
-                dy_ext = dy0 - 1 - 2 * SQUISH_CONSTANT_2D
+                xsvExt = xsb + 1
+                ysvExt = ysb + 1
+                dxExt = dx0 - 1 - 2 * SQUISH_CONSTANT_2D
+                dyExt = dy0 - 1 - 2 * SQUISH_CONSTANT_2D
             }
         } else { //We're inside the triangle (2-Simplex) at (1,1)
-            val zins = 2 - inSum
-            if (zins < xins || zins < yins) { //(0,0) is one of the closest two triangular vertices
-                if (xins > yins) {
-                    xsv_ext = xsb + 2
-                    ysv_ext = ysb + 0
-                    dx_ext = dx0 - 2 - 2 * SQUISH_CONSTANT_2D
-                    dy_ext = dy0 + 0 - 2 * SQUISH_CONSTANT_2D
+            val zIns = 2 - inSum
+            if (zIns < xIns || zIns < yIns) { //(0,0) is one of the closest two triangular vertices
+                if (xIns > yIns) {
+                    xsvExt = xsb + 2
+                    ysvExt = ysb + 0
+                    dxExt = dx0 - 2 - 2 * SQUISH_CONSTANT_2D
+                    dyExt = dy0 + 0 - 2 * SQUISH_CONSTANT_2D
                 } else {
-                    xsv_ext = xsb + 0
-                    ysv_ext = ysb + 2
-                    dx_ext = dx0 + 0 - 2 * SQUISH_CONSTANT_2D
-                    dy_ext = dy0 - 2 - 2 * SQUISH_CONSTANT_2D
+                    xsvExt = xsb + 0
+                    ysvExt = ysb + 2
+                    dxExt = dx0 + 0 - 2 * SQUISH_CONSTANT_2D
+                    dyExt = dy0 - 2 - 2 * SQUISH_CONSTANT_2D
                 }
             } else { //(1,0) and (0,1) are the closest two vertices.
-                dx_ext = dx0
-                dy_ext = dy0
-                xsv_ext = xsb
-                ysv_ext = ysb
+                dxExt = dx0
+                dyExt = dy0
+                xsvExt = xsb
+                ysvExt = ysb
             }
             xsb += 1
             ysb += 1
@@ -176,10 +181,10 @@ class OpenSimplexNoise(seed: Long = 0L) {
         }
 
         //Extra Vertex
-        var attn_ext = 2.0 - dx_ext * dx_ext - dy_ext * dy_ext
-        if (attn_ext > 0) {
-            attn_ext *= attn_ext
-            value += attn_ext * attn_ext * extrapolate(xsv_ext, ysv_ext, dx_ext, dy_ext)
+        var attnExt = 2.0 - dxExt * dxExt - dyExt * dyExt
+        if (attnExt > 0) {
+            attnExt *= attnExt
+            value += attnExt * attnExt * extrapolate(xsvExt, ysvExt, dxExt, dyExt)
         }
 
         return value / NORM_CONSTANT_2D
@@ -222,19 +227,19 @@ class OpenSimplexNoise(seed: Long = 0L) {
         var dy0 = y - yb
         var dz0 = z - zb
 
-        //We'll be defining these inside the next block and using them afterwards.
-        val dx_ext0: Double
-        var dy_ext0: Double
-        val dz_ext0: Double
-        var dx_ext1: Double
-        var dy_ext1: Double
-        var dz_ext1: Double
-        val xsv_ext0: Int
-        var ysv_ext0: Int
-        val zsv_ext0: Int
-        var xsv_ext1: Int
-        var ysv_ext1: Int
-        var zsv_ext1: Int
+        //We'll be defining these inside the next block and using them afterward.
+        val dxExt0: Double
+        var dyExt0: Double
+        val dzExt0: Double
+        var dxExt1: Double
+        var dyExt1: Double
+        var dzExt1: Double
+        val xsvExt0: Int
+        var ysvExt0: Int
+        val zsvExt0: Int
+        var xsvExt1: Int
+        var ysvExt1: Int
+        var zsvExt1: Int
 
         var value = 0.0
         if (inSum <= 1) { //We're inside the tetrahedron (3-Simplex) at (0,0,0)
@@ -259,84 +264,84 @@ class OpenSimplexNoise(seed: Long = 0L) {
                 val c = if (bScore > aScore) bPoint else aPoint //Our other closest vertex is the closest out of a and b.
 
                 if (c and 0x01 == 0x00.toByte()) {
-                    xsv_ext0 = xsb - 1
-                    xsv_ext1 = xsb
-                    dx_ext0 = dx0 + 1
-                    dx_ext1 = dx0
+                    xsvExt0 = xsb - 1
+                    xsvExt1 = xsb
+                    dxExt0 = dx0 + 1
+                    dxExt1 = dx0
                 } else {
-                    xsv_ext1 = xsb + 1
-                    xsv_ext0 = xsv_ext1
-                    dx_ext1 = dx0 - 1
-                    dx_ext0 = dx_ext1
+                    xsvExt1 = xsb + 1
+                    xsvExt0 = xsvExt1
+                    dxExt1 = dx0 - 1
+                    dxExt0 = dxExt1
                 }
 
                 if (c and 0x02 == 0.toByte()) {
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
-                    dy_ext1 = dy0
-                    dy_ext0 = dy_ext1
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
+                    dyExt1 = dy0
+                    dyExt0 = dyExt1
                     if (c and 0x01 == 0.toByte()) {
-                        ysv_ext1 -= 1
-                        dy_ext1 += 1.0
+                        ysvExt1 -= 1
+                        dyExt1 += 1.0
                     } else {
-                        ysv_ext0 -= 1
-                        dy_ext0 += 1.0
+                        ysvExt0 -= 1
+                        dyExt0 += 1.0
                     }
                 } else {
-                    ysv_ext1 = ysb + 1
-                    ysv_ext0 = ysv_ext1
-                    dy_ext1 = dy0 - 1
-                    dy_ext0 = dy_ext1
+                    ysvExt1 = ysb + 1
+                    ysvExt0 = ysvExt1
+                    dyExt1 = dy0 - 1
+                    dyExt0 = dyExt1
                 }
 
                 if (c and 0x04 == 0.toByte()) {
-                    zsv_ext0 = zsb
-                    zsv_ext1 = zsb - 1
-                    dz_ext0 = dz0
-                    dz_ext1 = dz0 + 1
+                    zsvExt0 = zsb
+                    zsvExt1 = zsb - 1
+                    dzExt0 = dz0
+                    dzExt1 = dz0 + 1
                 } else {
-                    zsv_ext1 = zsb + 1
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - 1
-                    dz_ext0 = dz_ext1
+                    zsvExt1 = zsb + 1
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - 1
+                    dzExt0 = dzExt1
                 }
             } else { //(0,0,0) is not one of the closest two tetrahedral vertices.
-                val c = (aPoint or bPoint).toByte() //Our two extra vertices are determined by the closest two.
+                val c = (aPoint or bPoint) //Our two extra vertices are determined by the closest two.
 
                 if (c and 0x01 == 0.toByte()) {
-                    xsv_ext0 = xsb
-                    xsv_ext1 = xsb - 1
-                    dx_ext0 = dx0 - 2 * SQUISH_CONSTANT_3D
-                    dx_ext1 = dx0 + 1 - SQUISH_CONSTANT_3D
+                    xsvExt0 = xsb
+                    xsvExt1 = xsb - 1
+                    dxExt0 = dx0 - 2 * SQUISH_CONSTANT_3D
+                    dxExt1 = dx0 + 1 - SQUISH_CONSTANT_3D
                 } else {
-                    xsv_ext1 = xsb + 1
-                    xsv_ext0 = xsv_ext1
-                    dx_ext0 = dx0 - 1 - 2 * SQUISH_CONSTANT_3D
-                    dx_ext1 = dx0 - 1 - SQUISH_CONSTANT_3D
+                    xsvExt1 = xsb + 1
+                    xsvExt0 = xsvExt1
+                    dxExt0 = dx0 - 1 - 2 * SQUISH_CONSTANT_3D
+                    dxExt1 = dx0 - 1 - SQUISH_CONSTANT_3D
                 }
 
                 if (c and 0x02 == 0.toByte()) {
-                    ysv_ext0 = ysb
-                    ysv_ext1 = ysb - 1
-                    dy_ext0 = dy0 - 2 * SQUISH_CONSTANT_3D
-                    dy_ext1 = dy0 + 1 - SQUISH_CONSTANT_3D
+                    ysvExt0 = ysb
+                    ysvExt1 = ysb - 1
+                    dyExt0 = dy0 - 2 * SQUISH_CONSTANT_3D
+                    dyExt1 = dy0 + 1 - SQUISH_CONSTANT_3D
                 } else {
-                    ysv_ext1 = ysb + 1
-                    ysv_ext0 = ysv_ext1
-                    dy_ext0 = dy0 - 1 - 2 * SQUISH_CONSTANT_3D
-                    dy_ext1 = dy0 - 1 - SQUISH_CONSTANT_3D
+                    ysvExt1 = ysb + 1
+                    ysvExt0 = ysvExt1
+                    dyExt0 = dy0 - 1 - 2 * SQUISH_CONSTANT_3D
+                    dyExt1 = dy0 - 1 - SQUISH_CONSTANT_3D
                 }
 
                 if (c and 0x04 == 0.toByte()) {
-                    zsv_ext0 = zsb
-                    zsv_ext1 = zsb - 1
-                    dz_ext0 = dz0 - 2 * SQUISH_CONSTANT_3D
-                    dz_ext1 = dz0 + 1 - SQUISH_CONSTANT_3D
+                    zsvExt0 = zsb
+                    zsvExt1 = zsb - 1
+                    dzExt0 = dz0 - 2 * SQUISH_CONSTANT_3D
+                    dzExt1 = dz0 + 1 - SQUISH_CONSTANT_3D
                 } else {
-                    zsv_ext1 = zsb + 1
-                    zsv_ext0 = zsv_ext1
-                    dz_ext0 = dz0 - 1 - 2 * SQUISH_CONSTANT_3D
-                    dz_ext1 = dz0 - 1 - SQUISH_CONSTANT_3D
+                    zsvExt1 = zsb + 1
+                    zsvExt0 = zsvExt1
+                    dzExt0 = dz0 - 1 - 2 * SQUISH_CONSTANT_3D
+                    dzExt1 = dz0 - 1 - SQUISH_CONSTANT_3D
                 }
             }
 
@@ -394,85 +399,85 @@ class OpenSimplexNoise(seed: Long = 0L) {
             if (wins < aScore || wins < bScore) { //(1,1,1) is one of the closest two tetrahedral vertices.
                 val c = if (bScore < aScore) bPoint else aPoint //Our other closest vertex is the closest out of a and b.
 
-                if (c and 0x01 != 0.toByte().toByte()) {
-                    xsv_ext0 = xsb + 2
-                    xsv_ext1 = xsb + 1
-                    dx_ext0 = dx0 - 2 - 3 * SQUISH_CONSTANT_3D
-                    dx_ext1 = dx0 - 1 - 3 * SQUISH_CONSTANT_3D
+                if (c and 0x01 != 0.toByte()) {
+                    xsvExt0 = xsb + 2
+                    xsvExt1 = xsb + 1
+                    dxExt0 = dx0 - 2 - 3 * SQUISH_CONSTANT_3D
+                    dxExt1 = dx0 - 1 - 3 * SQUISH_CONSTANT_3D
                 } else {
-                    xsv_ext1 = xsb
-                    xsv_ext0 = xsv_ext1
-                    dx_ext1 = dx0 - 3 * SQUISH_CONSTANT_3D
-                    dx_ext0 = dx_ext1
+                    xsvExt1 = xsb
+                    xsvExt0 = xsvExt1
+                    dxExt1 = dx0 - 3 * SQUISH_CONSTANT_3D
+                    dxExt0 = dxExt1
                 }
 
-                if (c and 0x02 != 0.toByte().toByte()) {
-                    ysv_ext1 = ysb + 1
-                    ysv_ext0 = ysv_ext1
-                    dy_ext1 = dy0 - 1 - 3 * SQUISH_CONSTANT_3D
-                    dy_ext0 = dy_ext1
-                    if (c and 0x01 != 0.toByte().toByte()) {
-                        ysv_ext1 += 1
-                        dy_ext1 -= 1.0
+                if (c and 0x02 != 0.toByte()) {
+                    ysvExt1 = ysb + 1
+                    ysvExt0 = ysvExt1
+                    dyExt1 = dy0 - 1 - 3 * SQUISH_CONSTANT_3D
+                    dyExt0 = dyExt1
+                    if (c and 0x01 != 0.toByte()) {
+                        ysvExt1 += 1
+                        dyExt1 -= 1.0
                     } else {
-                        ysv_ext0 += 1
-                        dy_ext0 -= 1.0
+                        ysvExt0 += 1
+                        dyExt0 -= 1.0
                     }
                 } else {
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
-                    dy_ext1 = dy0 - 3 * SQUISH_CONSTANT_3D
-                    dy_ext0 = dy_ext1
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
+                    dyExt1 = dy0 - 3 * SQUISH_CONSTANT_3D
+                    dyExt0 = dyExt1
                 }
 
-                if (c and 0x04 != 0.toByte().toByte()) {
-                    zsv_ext0 = zsb + 1
-                    zsv_ext1 = zsb + 2
-                    dz_ext0 = dz0 - 1 - 3 * SQUISH_CONSTANT_3D
-                    dz_ext1 = dz0 - 2 - 3 * SQUISH_CONSTANT_3D
+                if (c and 0x04 != 0.toByte()) {
+                    zsvExt0 = zsb + 1
+                    zsvExt1 = zsb + 2
+                    dzExt0 = dz0 - 1 - 3 * SQUISH_CONSTANT_3D
+                    dzExt1 = dz0 - 2 - 3 * SQUISH_CONSTANT_3D
                 } else {
-                    zsv_ext1 = zsb
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - 3 * SQUISH_CONSTANT_3D
-                    dz_ext0 = dz_ext1
+                    zsvExt1 = zsb
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - 3 * SQUISH_CONSTANT_3D
+                    dzExt0 = dzExt1
                 }
             } else { //(1,1,1) is not one of the closest two tetrahedral vertices.
-                val c = (aPoint and bPoint).toByte() //Our two extra vertices are determined by the closest two.
+                val c = (aPoint and bPoint) //Our two extra vertices are determined by the closest two.
 
-                if (c and 0x01 != 0.toByte().toByte()) {
-                    xsv_ext0 = xsb + 1
-                    xsv_ext1 = xsb + 2
-                    dx_ext0 = dx0 - 1 - SQUISH_CONSTANT_3D
-                    dx_ext1 = dx0 - 2 - 2 * SQUISH_CONSTANT_3D
+                if (c and 0x01 != 0.toByte()) {
+                    xsvExt0 = xsb + 1
+                    xsvExt1 = xsb + 2
+                    dxExt0 = dx0 - 1 - SQUISH_CONSTANT_3D
+                    dxExt1 = dx0 - 2 - 2 * SQUISH_CONSTANT_3D
                 } else {
-                    xsv_ext1 = xsb
-                    xsv_ext0 = xsv_ext1
-                    dx_ext0 = dx0 - SQUISH_CONSTANT_3D
-                    dx_ext1 = dx0 - 2 * SQUISH_CONSTANT_3D
+                    xsvExt1 = xsb
+                    xsvExt0 = xsvExt1
+                    dxExt0 = dx0 - SQUISH_CONSTANT_3D
+                    dxExt1 = dx0 - 2 * SQUISH_CONSTANT_3D
                 }
 
-                if (c and 0x02 != 0.toByte().toByte()) {
-                    ysv_ext0 = ysb + 1
-                    ysv_ext1 = ysb + 2
-                    dy_ext0 = dy0 - 1 - SQUISH_CONSTANT_3D
-                    dy_ext1 = dy0 - 2 - 2 * SQUISH_CONSTANT_3D
+                if (c and 0x02 != 0.toByte()) {
+                    ysvExt0 = ysb + 1
+                    ysvExt1 = ysb + 2
+                    dyExt0 = dy0 - 1 - SQUISH_CONSTANT_3D
+                    dyExt1 = dy0 - 2 - 2 * SQUISH_CONSTANT_3D
                 } else {
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
-                    dy_ext0 = dy0 - SQUISH_CONSTANT_3D
-                    dy_ext1 = dy0 - 2 * SQUISH_CONSTANT_3D
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
+                    dyExt0 = dy0 - SQUISH_CONSTANT_3D
+                    dyExt1 = dy0 - 2 * SQUISH_CONSTANT_3D
                 }
 
-                if (c and 0x04 != 0.toByte().toByte()) {
-                    zsv_ext0 = zsb + 1
-                    zsv_ext1 = zsb + 2
-                    dz_ext0 = dz0 - 1 - SQUISH_CONSTANT_3D
-                    dz_ext1 = dz0 - 2 - 2 * SQUISH_CONSTANT_3D
+                if (c and 0x04 != 0.toByte()) {
+                    zsvExt0 = zsb + 1
+                    zsvExt1 = zsb + 2
+                    dzExt0 = dz0 - 1 - SQUISH_CONSTANT_3D
+                    dzExt1 = dz0 - 2 - 2 * SQUISH_CONSTANT_3D
                 } else {
-                    zsv_ext1 = zsb
-                    zsv_ext0 = zsv_ext1
-                    dz_ext0 = dz0 - SQUISH_CONSTANT_3D
-                    dz_ext1 = dz0 - 2 * SQUISH_CONSTANT_3D
+                    zsvExt1 = zsb
+                    zsvExt0 = zsvExt1
+                    dzExt0 = dz0 - SQUISH_CONSTANT_3D
+                    dzExt1 = dz0 - 2 * SQUISH_CONSTANT_3D
                 }
             }
 
@@ -549,22 +554,18 @@ class OpenSimplexNoise(seed: Long = 0L) {
             if (p3 > 1) {
                 val score = p3 - 1
                 if (aScore <= bScore && aScore < score) {
-                    aScore = score
                     aPoint = 0x06
                     aIsFurtherSide = true
                 } else if (aScore > bScore && bScore < score) {
-                    bScore = score
                     bPoint = 0x06
                     bIsFurtherSide = true
                 }
             } else {
                 val score = 1 - p3
                 if (aScore <= bScore && aScore < score) {
-                    aScore = score
                     aPoint = 0x01
                     aIsFurtherSide = false
                 } else if (aScore > bScore && bScore < score) {
-                    bScore = score
                     bPoint = 0x01
                     bIsFurtherSide = false
                 }
@@ -575,70 +576,70 @@ class OpenSimplexNoise(seed: Long = 0L) {
                 if (aIsFurtherSide) { //Both closest points on (1,1,1) side
 
                     //One of the two extra points is (1,1,1)
-                    dx_ext0 = dx0 - 1 - 3 * SQUISH_CONSTANT_3D
-                    dy_ext0 = dy0 - 1 - 3 * SQUISH_CONSTANT_3D
-                    dz_ext0 = dz0 - 1 - 3 * SQUISH_CONSTANT_3D
-                    xsv_ext0 = xsb + 1
-                    ysv_ext0 = ysb + 1
-                    zsv_ext0 = zsb + 1
+                    dxExt0 = dx0 - 1 - 3 * SQUISH_CONSTANT_3D
+                    dyExt0 = dy0 - 1 - 3 * SQUISH_CONSTANT_3D
+                    dzExt0 = dz0 - 1 - 3 * SQUISH_CONSTANT_3D
+                    xsvExt0 = xsb + 1
+                    ysvExt0 = ysb + 1
+                    zsvExt0 = zsb + 1
 
                     //Other extra point is based on the shared axis.
-                    val c = (aPoint and bPoint).toByte()
+                    val c = (aPoint and bPoint)
                     if (c and 0x01 != 0.toByte()) {
-                        dx_ext1 = dx0 - 2 - 2 * SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 - 2 * SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 - 2 * SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb + 2
-                        ysv_ext1 = ysb
-                        zsv_ext1 = zsb
+                        dxExt1 = dx0 - 2 - 2 * SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 - 2 * SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 - 2 * SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb + 2
+                        ysvExt1 = ysb
+                        zsvExt1 = zsb
                     } else if (c and 0x02 != 0.toByte()) {
-                        dx_ext1 = dx0 - 2 * SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 - 2 - 2 * SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 - 2 * SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb
-                        ysv_ext1 = ysb + 2
-                        zsv_ext1 = zsb
+                        dxExt1 = dx0 - 2 * SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 - 2 - 2 * SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 - 2 * SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb
+                        ysvExt1 = ysb + 2
+                        zsvExt1 = zsb
                     } else {
-                        dx_ext1 = dx0 - 2 * SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 - 2 * SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 - 2 - 2 * SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb
-                        ysv_ext1 = ysb
-                        zsv_ext1 = zsb + 2
+                        dxExt1 = dx0 - 2 * SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 - 2 * SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 - 2 - 2 * SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb
+                        ysvExt1 = ysb
+                        zsvExt1 = zsb + 2
                     }
                 } else {//Both closest points on (0,0,0) side
 
                     //One of the two extra points is (0,0,0)
-                    dx_ext0 = dx0
-                    dy_ext0 = dy0
-                    dz_ext0 = dz0
-                    xsv_ext0 = xsb
-                    ysv_ext0 = ysb
-                    zsv_ext0 = zsb
+                    dxExt0 = dx0
+                    dyExt0 = dy0
+                    dzExt0 = dz0
+                    xsvExt0 = xsb
+                    ysvExt0 = ysb
+                    zsvExt0 = zsb
 
                     //Other extra point is based on the omitted axis.
-                    val c = (aPoint or bPoint).toByte()
+                    val c = (aPoint or bPoint)
                     if (c and 0x01 == 0.toByte()) {
-                        dx_ext1 = dx0 + 1 - SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 - 1 - SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 - 1 - SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb - 1
-                        ysv_ext1 = ysb + 1
-                        zsv_ext1 = zsb + 1
+                        dxExt1 = dx0 + 1 - SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 - 1 - SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 - 1 - SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb - 1
+                        ysvExt1 = ysb + 1
+                        zsvExt1 = zsb + 1
                     } else if (c and 0x02 == 0.toByte()) {
-                        dx_ext1 = dx0 - 1 - SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 + 1 - SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 - 1 - SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb + 1
-                        ysv_ext1 = ysb - 1
-                        zsv_ext1 = zsb + 1
+                        dxExt1 = dx0 - 1 - SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 + 1 - SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 - 1 - SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb + 1
+                        ysvExt1 = ysb - 1
+                        zsvExt1 = zsb + 1
                     } else {
-                        dx_ext1 = dx0 - 1 - SQUISH_CONSTANT_3D
-                        dy_ext1 = dy0 - 1 - SQUISH_CONSTANT_3D
-                        dz_ext1 = dz0 + 1 - SQUISH_CONSTANT_3D
-                        xsv_ext1 = xsb + 1
-                        ysv_ext1 = ysb + 1
-                        zsv_ext1 = zsb - 1
+                        dxExt1 = dx0 - 1 - SQUISH_CONSTANT_3D
+                        dyExt1 = dy0 - 1 - SQUISH_CONSTANT_3D
+                        dzExt1 = dz0 + 1 - SQUISH_CONSTANT_3D
+                        xsvExt1 = xsb + 1
+                        ysvExt1 = ysb + 1
+                        zsvExt1 = zsb - 1
                     }
                 }
             } else { //One point on (0,0,0) side, one point on (1,1,1) side
@@ -654,44 +655,44 @@ class OpenSimplexNoise(seed: Long = 0L) {
 
                 //One contribution is a permutation of (1,1,-1)
                 if (c1 and 0x01 == 0.toByte()) {
-                    dx_ext0 = dx0 + 1 - SQUISH_CONSTANT_3D
-                    dy_ext0 = dy0 - 1 - SQUISH_CONSTANT_3D
-                    dz_ext0 = dz0 - 1 - SQUISH_CONSTANT_3D
-                    xsv_ext0 = xsb - 1
-                    ysv_ext0 = ysb + 1
-                    zsv_ext0 = zsb + 1
+                    dxExt0 = dx0 + 1 - SQUISH_CONSTANT_3D
+                    dyExt0 = dy0 - 1 - SQUISH_CONSTANT_3D
+                    dzExt0 = dz0 - 1 - SQUISH_CONSTANT_3D
+                    xsvExt0 = xsb - 1
+                    ysvExt0 = ysb + 1
+                    zsvExt0 = zsb + 1
                 } else if (c1 and 0x02 == 0.toByte()) {
-                    dx_ext0 = dx0 - 1 - SQUISH_CONSTANT_3D
-                    dy_ext0 = dy0 + 1 - SQUISH_CONSTANT_3D
-                    dz_ext0 = dz0 - 1 - SQUISH_CONSTANT_3D
-                    xsv_ext0 = xsb + 1
-                    ysv_ext0 = ysb - 1
-                    zsv_ext0 = zsb + 1
+                    dxExt0 = dx0 - 1 - SQUISH_CONSTANT_3D
+                    dyExt0 = dy0 + 1 - SQUISH_CONSTANT_3D
+                    dzExt0 = dz0 - 1 - SQUISH_CONSTANT_3D
+                    xsvExt0 = xsb + 1
+                    ysvExt0 = ysb - 1
+                    zsvExt0 = zsb + 1
                 } else {
-                    dx_ext0 = dx0 - 1 - SQUISH_CONSTANT_3D
-                    dy_ext0 = dy0 - 1 - SQUISH_CONSTANT_3D
-                    dz_ext0 = dz0 + 1 - SQUISH_CONSTANT_3D
-                    xsv_ext0 = xsb + 1
-                    ysv_ext0 = ysb + 1
-                    zsv_ext0 = zsb - 1
+                    dxExt0 = dx0 - 1 - SQUISH_CONSTANT_3D
+                    dyExt0 = dy0 - 1 - SQUISH_CONSTANT_3D
+                    dzExt0 = dz0 + 1 - SQUISH_CONSTANT_3D
+                    xsvExt0 = xsb + 1
+                    ysvExt0 = ysb + 1
+                    zsvExt0 = zsb - 1
                 }
 
                 //One contribution is a permutation of (0,0,2)
-                dx_ext1 = dx0 - 2 * SQUISH_CONSTANT_3D
-                dy_ext1 = dy0 - 2 * SQUISH_CONSTANT_3D
-                dz_ext1 = dz0 - 2 * SQUISH_CONSTANT_3D
-                xsv_ext1 = xsb
-                ysv_ext1 = ysb
-                zsv_ext1 = zsb
+                dxExt1 = dx0 - 2 * SQUISH_CONSTANT_3D
+                dyExt1 = dy0 - 2 * SQUISH_CONSTANT_3D
+                dzExt1 = dz0 - 2 * SQUISH_CONSTANT_3D
+                xsvExt1 = xsb
+                ysvExt1 = ysb
+                zsvExt1 = zsb
                 if (c2 and 0x01 != 0.toByte()) {
-                    dx_ext1 -= 2.0
-                    xsv_ext1 += 2
+                    dxExt1 -= 2.0
+                    xsvExt1 += 2
                 } else if (c2 and 0x02 != 0.toByte()) {
-                    dy_ext1 -= 2.0
-                    ysv_ext1 += 2
+                    dyExt1 -= 2.0
+                    ysvExt1 += 2
                 } else {
-                    dz_ext1 -= 2.0
-                    zsv_ext1 += 2
+                    dzExt1 -= 2.0
+                    zsvExt1 += 2
                 }
             }
 
@@ -751,17 +752,17 @@ class OpenSimplexNoise(seed: Long = 0L) {
         }
 
         //First extra vertex
-        var attn_ext0 = 2.0 - dx_ext0 * dx_ext0 - dy_ext0 * dy_ext0 - dz_ext0 * dz_ext0
-        if (attn_ext0 > 0) {
-            attn_ext0 *= attn_ext0
-            value += attn_ext0 * attn_ext0 * extrapolate(xsv_ext0, ysv_ext0, zsv_ext0, dx_ext0, dy_ext0, dz_ext0)
+        var attnExt0 = 2.0 - dxExt0 * dxExt0 - dyExt0 * dyExt0 - dzExt0 * dzExt0
+        if (attnExt0 > 0) {
+            attnExt0 *= attnExt0
+            value += attnExt0 * attnExt0 * extrapolate(xsvExt0, ysvExt0, zsvExt0, dxExt0, dyExt0, dzExt0)
         }
 
         //Second extra vertex
-        var attn_ext1 = 2.0 - dx_ext1 * dx_ext1 - dy_ext1 * dy_ext1 - dz_ext1 * dz_ext1
-        if (attn_ext1 > 0) {
-            attn_ext1 *= attn_ext1
-            value += attn_ext1 * attn_ext1 * extrapolate(xsv_ext1, ysv_ext1, zsv_ext1, dx_ext1, dy_ext1, dz_ext1)
+        var attnExt1 = 2.0 - dxExt1 * dxExt1 - dyExt1 * dyExt1 - dzExt1 * dzExt1
+        if (attnExt1 > 0) {
+            attnExt1 *= attnExt1
+            value += attnExt1 * attnExt1 * extrapolate(xsvExt1, ysvExt1, zsvExt1, dxExt1, dyExt1, dzExt1)
         }
 
         return value / NORM_CONSTANT_3D
@@ -774,34 +775,34 @@ class OpenSimplexNoise(seed: Long = 0L) {
     //4D OpenSimplex Noise.
     fun random4D(x: Double, y: Double, z: Double, w: Double): Double {
 
-        //Place input coordinates on simplectic honeycomb.
+        //Place input coordinates on simplistic honeycomb.
         val stretchOffset = (x + y + z + w) * STRETCH_CONSTANT_4D
         val xs = x + stretchOffset
         val ys = y + stretchOffset
         val zs = z + stretchOffset
         val ws = w + stretchOffset
 
-        //Floor to get simplectic honeycomb coordinates of rhombo-hypercube super-cell origin.
+        //Floor to get simplistic honeycomb coordinates of rhomboid-hypercube super-cell origin.
         val xsb = fastFloor(xs)
         val ysb = fastFloor(ys)
         val zsb = fastFloor(zs)
         val wsb = fastFloor(ws)
 
-        //Skew out to get actual coordinates of stretched rhombo-hypercube origin. We'll need these later.
+        //Skew out to get actual coordinates of stretched rhomboid-hypercube origin. We'll need these later.
         val squishOffset = (xsb + ysb + zsb + wsb) * SQUISH_CONSTANT_4D
         val xb = xsb + squishOffset
         val yb = ysb + squishOffset
         val zb = zsb + squishOffset
         val wb = wsb + squishOffset
 
-        //Compute simplectic honeycomb coordinates relative to rhombo-hypercube origin.
-        val xins = xs - xsb
-        val yins = ys - ysb
-        val zins = zs - zsb
-        val wins = ws - wsb
+        //Compute simplistic honeycomb coordinates relative to rhomboid-hypercube origin.
+        val xIns = xs - xsb
+        val yIns = ys - ysb
+        val zIns = zs - zsb
+        val wIns = ws - wsb
 
         //Sum those together to get a value that determines which region we're in.
-        val inSum = xins + yins + zins + wins
+        val inSum = xIns + yIns + zIns + wIns
 
         //Positions relative to origin point.
         var dx0 = x - xb
@@ -809,52 +810,52 @@ class OpenSimplexNoise(seed: Long = 0L) {
         var dz0 = z - zb
         var dw0 = w - wb
 
-        //We'll be defining these inside the next block and using them afterwards.
+        //We'll be defining these inside the next block and using them afterward.
         var dxExt0: Double
         var dyExt0: Double
         var dzExt0: Double
         var dwExt0: Double
         var dxExt1: Double
         var dyExt1: Double
-        var dz_ext1: Double
-        var dw_ext1: Double
-        var dx_ext2: Double
-        var dy_ext2: Double
-        var dz_ext2: Double
-        var dw_ext2: Double
-        var xsv_ext0: Int
-        var ysv_ext0: Int
-        var zsv_ext0: Int
-        var wsv_ext0: Int
-        var xsv_ext1: Int
-        var ysv_ext1: Int
-        var zsv_ext1: Int
-        var wsv_ext1: Int
-        var xsv_ext2: Int
-        var ysv_ext2: Int
-        var zsv_ext2: Int
-        var wsv_ext2: Int
+        var dzExt1: Double
+        var dwExt1: Double
+        var dxExt2: Double
+        var dyExt2: Double
+        var dzExt2: Double
+        var dwExt2: Double
+        var xsvExt0: Int
+        var ysvExt0: Int
+        var zsvExt0: Int
+        var wsvExt0: Int
+        var xsvExt1: Int
+        var ysvExt1: Int
+        var zsvExt1: Int
+        var wsvExt1: Int
+        var xsvExt2: Int
+        var ysvExt2: Int
+        var zsvExt2: Int
+        var wsvExt2: Int
 
         var value = 0.0
         if (inSum <= 1) { //We're inside the pentachoron (4-Simplex) at (0,0,0,0)
 
             //Determine which two of (0,0,0,1), (0,0,1,0), (0,1,0,0), (1,0,0,0) are closest.
             var aPoint: Byte = 0x01
-            var aScore = xins
+            var aScore = xIns
             var bPoint: Byte = 0x02
-            var bScore = yins
-            if (aScore >= bScore && zins > bScore) {
-                bScore = zins
+            var bScore = yIns
+            if (aScore >= bScore && zIns > bScore) {
+                bScore = zIns
                 bPoint = 0x04
-            } else if (aScore < bScore && zins > aScore) {
-                aScore = zins
+            } else if (aScore < bScore && zIns > aScore) {
+                aScore = zIns
                 aPoint = 0x04
             }
-            if (aScore >= bScore && wins > bScore) {
-                bScore = wins
+            if (aScore >= bScore && wIns > bScore) {
+                bScore = wIns
                 bPoint = 0x08
-            } else if (aScore < bScore && wins > aScore) {
-                aScore = wins
+            } else if (aScore < bScore && wIns > aScore) {
+                aScore = wIns
                 aPoint = 0x08
             }
 
@@ -864,166 +865,166 @@ class OpenSimplexNoise(seed: Long = 0L) {
             if (uins > aScore || uins > bScore) { //(0,0,0,0) is one of the closest two pentachoron vertices.
                 val c = if (bScore > aScore) bPoint else aPoint //Our other closest vertex is the closest out of a and b.
                 if (c and 0x01 == 0.toByte()) {
-                    xsv_ext0 = xsb - 1
-                    xsv_ext2 = xsb
-                    xsv_ext1 = xsv_ext2
+                    xsvExt0 = xsb - 1
+                    xsvExt2 = xsb
+                    xsvExt1 = xsvExt2
                     dxExt0 = dx0 + 1
-                    dx_ext2 = dx0
-                    dxExt1 = dx_ext2
+                    dxExt2 = dx0
+                    dxExt1 = dxExt2
                 } else {
-                    xsv_ext2 = xsb + 1
-                    xsv_ext1 = xsv_ext2
-                    xsv_ext0 = xsv_ext1
-                    dx_ext2 = dx0 - 1
-                    dxExt1 = dx_ext2
+                    xsvExt2 = xsb + 1
+                    xsvExt1 = xsvExt2
+                    xsvExt0 = xsvExt1
+                    dxExt2 = dx0 - 1
+                    dxExt1 = dxExt2
                     dxExt0 = dxExt1
                 }
 
                 if (c and 0x02 == 0.toByte()) {
-                    ysv_ext2 = ysb
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
-                    dy_ext2 = dy0
-                    dyExt1 = dy_ext2
+                    ysvExt2 = ysb
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
+                    dyExt2 = dy0
+                    dyExt1 = dyExt2
                     dyExt0 = dyExt1
                     if (c and 0x01 == 0x01.toByte()) {
-                        ysv_ext0 -= 1
+                        ysvExt0 -= 1
                         dyExt0 += 1.0
                     } else {
-                        ysv_ext1 -= 1
+                        ysvExt1 -= 1
                         dyExt1 += 1.0
                     }
                 } else {
-                    ysv_ext2 = ysb + 1
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
-                    dy_ext2 = dy0 - 1
-                    dyExt1 = dy_ext2
+                    ysvExt2 = ysb + 1
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
+                    dyExt2 = dy0 - 1
+                    dyExt1 = dyExt2
                     dyExt0 = dyExt1
                 }
 
                 if (c and 0x04 == 0.toByte()) {
-                    zsv_ext2 = zsb
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
-                    dz_ext2 = dz0
-                    dz_ext1 = dz_ext2
-                    dzExt0 = dz_ext1
+                    zsvExt2 = zsb
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
+                    dzExt2 = dz0
+                    dzExt1 = dzExt2
+                    dzExt0 = dzExt1
                     if (c and 0x03 != 0.toByte()) {
                         if (c and 0x03 == 0x03.toByte()) {
-                            zsv_ext0 -= 1
+                            zsvExt0 -= 1
                             dzExt0 += 1.0
                         } else {
-                            zsv_ext1 -= 1
-                            dz_ext1 += 1.0
+                            zsvExt1 -= 1
+                            dzExt1 += 1.0
                         }
                     } else {
-                        zsv_ext2 -= 1
-                        dz_ext2 += 1.0
+                        zsvExt2 -= 1
+                        dzExt2 += 1.0
                     }
                 } else {
-                    zsv_ext2 = zsb + 1
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
-                    dz_ext2 = dz0 - 1
-                    dz_ext1 = dz_ext2
-                    dzExt0 = dz_ext1
+                    zsvExt2 = zsb + 1
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
+                    dzExt2 = dz0 - 1
+                    dzExt1 = dzExt2
+                    dzExt0 = dzExt1
                 }
 
                 if (c and 0x08 == 0.toByte()) {
-                    wsv_ext1 = wsb
-                    wsv_ext0 = wsv_ext1
-                    wsv_ext2 = wsb - 1
-                    dw_ext1 = dw0
-                    dwExt0 = dw_ext1
-                    dw_ext2 = dw0 + 1
+                    wsvExt1 = wsb
+                    wsvExt0 = wsvExt1
+                    wsvExt2 = wsb - 1
+                    dwExt1 = dw0
+                    dwExt0 = dwExt1
+                    dwExt2 = dw0 + 1
                 } else {
-                    wsv_ext2 = wsb + 1
-                    wsv_ext1 = wsv_ext2
-                    wsv_ext0 = wsv_ext1
-                    dw_ext2 = dw0 - 1
-                    dw_ext1 = dw_ext2
-                    dwExt0 = dw_ext1
+                    wsvExt2 = wsb + 1
+                    wsvExt1 = wsvExt2
+                    wsvExt0 = wsvExt1
+                    dwExt2 = dw0 - 1
+                    dwExt1 = dwExt2
+                    dwExt0 = dwExt1
                 }
             } else { //(0,0,0,0) is not one of the closest two pentachoron vertices.
                 val c = aPoint or bPoint //Our three extra vertices are determined by the closest two.
 
                 if (c and 0x01 == 0.toByte()) {
-                    xsv_ext2 = xsb
-                    xsv_ext0 = xsv_ext2
-                    xsv_ext1 = xsb - 1
+                    xsvExt2 = xsb
+                    xsvExt0 = xsvExt2
+                    xsvExt1 = xsb - 1
                     dxExt0 = dx0 - 2 * SQUISH_CONSTANT_4D
                     dxExt1 = dx0 + 1 - SQUISH_CONSTANT_4D
-                    dx_ext2 = dx0 - SQUISH_CONSTANT_4D
+                    dxExt2 = dx0 - SQUISH_CONSTANT_4D
                 } else {
-                    xsv_ext2 = xsb + 1
-                    xsv_ext1 = xsv_ext2
-                    xsv_ext0 = xsv_ext1
+                    xsvExt2 = xsb + 1
+                    xsvExt1 = xsvExt2
+                    xsvExt0 = xsvExt1
                     dxExt0 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dx_ext2 = dx0 - 1 - SQUISH_CONSTANT_4D
-                    dxExt1 = dx_ext2
+                    dxExt2 = dx0 - 1 - SQUISH_CONSTANT_4D
+                    dxExt1 = dxExt2
                 }
 
                 if (c and 0x02 == 0.toByte()) {
-                    ysv_ext2 = ysb
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
+                    ysvExt2 = ysb
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
                     dyExt0 = dy0 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    dyExt2 = dy0 - SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                     if (c and 0x01 == 0x01.toByte()) {
-                        ysv_ext1 -= 1
+                        ysvExt1 -= 1
                         dyExt1 += 1.0
                     } else {
-                        ysv_ext2 -= 1
-                        dy_ext2 += 1.0
+                        ysvExt2 -= 1
+                        dyExt2 += 1.0
                     }
                 } else {
-                    ysv_ext2 = ysb + 1
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
+                    ysvExt2 = ysb + 1
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
                     dyExt0 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 1 - SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    dyExt2 = dy0 - 1 - SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                 }
 
                 if (c and 0x04 == 0.toByte()) {
-                    zsv_ext2 = zsb
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
+                    zsvExt2 = zsb
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
                     dzExt0 = dz0 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
+                    dzExt2 = dz0 - SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
                     if (c and 0x03 == 0x03.toByte()) {
-                        zsv_ext1 -= 1
-                        dz_ext1 += 1.0
+                        zsvExt1 -= 1
+                        dzExt1 += 1.0
                     } else {
-                        zsv_ext2 -= 1
-                        dz_ext2 += 1.0
+                        zsvExt2 -= 1
+                        dzExt2 += 1.0
                     }
                 } else {
-                    zsv_ext2 = zsb + 1
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
+                    zsvExt2 = zsb + 1
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
                     dzExt0 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 1 - SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
+                    dzExt2 = dz0 - 1 - SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
                 }
 
                 if (c and 0x08 == 0.toByte()) {
-                    wsv_ext1 = wsb
-                    wsv_ext0 = wsv_ext1
-                    wsv_ext2 = wsb - 1
+                    wsvExt1 = wsb
+                    wsvExt0 = wsvExt1
+                    wsvExt2 = wsb - 1
                     dwExt0 = dw0 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw0 - SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 + 1 - SQUISH_CONSTANT_4D
+                    dwExt1 = dw0 - SQUISH_CONSTANT_4D
+                    dwExt2 = dw0 + 1 - SQUISH_CONSTANT_4D
                 } else {
-                    wsv_ext2 = wsb + 1
-                    wsv_ext1 = wsv_ext2
-                    wsv_ext0 = wsv_ext1
+                    wsvExt2 = wsb + 1
+                    wsvExt1 = wsvExt2
+                    wsvExt0 = wsvExt1
                     dwExt0 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 1 - SQUISH_CONSTANT_4D
-                    dw_ext1 = dw_ext2
+                    dwExt2 = dw0 - 1 - SQUISH_CONSTANT_4D
+                    dwExt1 = dwExt2
                 }
             }
 
@@ -1072,21 +1073,21 @@ class OpenSimplexNoise(seed: Long = 0L) {
         } else if (inSum >= 3) { //We're inside the pentachoron (4-Simplex) at (1,1,1,1)
             //Determine which two of (1,1,1,0), (1,1,0,1), (1,0,1,1), (0,1,1,1) are closest.
             var aPoint: Byte = 0x0E
-            var aScore = xins
+            var aScore = xIns
             var bPoint: Byte = 0x0D
-            var bScore = yins
-            if (aScore <= bScore && zins < bScore) {
-                bScore = zins
+            var bScore = yIns
+            if (aScore <= bScore && zIns < bScore) {
+                bScore = zIns
                 bPoint = 0x0B
-            } else if (aScore > bScore && zins < aScore) {
-                aScore = zins
+            } else if (aScore > bScore && zIns < aScore) {
+                aScore = zIns
                 aPoint = 0x0B
             }
-            if (aScore <= bScore && wins < bScore) {
-                bScore = wins
+            if (aScore <= bScore && wIns < bScore) {
+                bScore = wIns
                 bPoint = 0x07
-            } else if (aScore > bScore && wins < aScore) {
-                aScore = wins
+            } else if (aScore > bScore && wIns < aScore) {
+                aScore = wIns
                 aPoint = 0x07
             }
 
@@ -1097,166 +1098,166 @@ class OpenSimplexNoise(seed: Long = 0L) {
                 val c = if (bScore < aScore) bPoint else aPoint //Our other closest vertex is the closest out of a and b.
 
                 if (c and 0x01 != 0.toByte()) {
-                    xsv_ext0 = xsb + 2
-                    xsv_ext2 = xsb + 1
-                    xsv_ext1 = xsv_ext2
+                    xsvExt0 = xsb + 2
+                    xsvExt2 = xsb + 1
+                    xsvExt1 = xsvExt2
                     dxExt0 = dx0 - 2 - 4 * SQUISH_CONSTANT_4D
-                    dx_ext2 = dx0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dxExt1 = dx_ext2
+                    dxExt2 = dx0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dxExt1 = dxExt2
                 } else {
-                    xsv_ext2 = xsb
-                    xsv_ext1 = xsv_ext2
-                    xsv_ext0 = xsv_ext1
-                    dx_ext2 = dx0 - 4 * SQUISH_CONSTANT_4D
-                    dxExt1 = dx_ext2
+                    xsvExt2 = xsb
+                    xsvExt1 = xsvExt2
+                    xsvExt0 = xsvExt1
+                    dxExt2 = dx0 - 4 * SQUISH_CONSTANT_4D
+                    dxExt1 = dxExt2
                     dxExt0 = dxExt1
                 }
 
                 if (c and 0x02 != 0.toByte()) {
-                    ysv_ext2 = ysb + 1
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
-                    dy_ext2 = dy0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    ysvExt2 = ysb + 1
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
+                    dyExt2 = dy0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                     dyExt0 = dyExt1
                     if (c and 0x01 != 0.toByte()) {
-                        ysv_ext1 += 1
+                        ysvExt1 += 1
                         dyExt1 -= 1.0
                     } else {
-                        ysv_ext0 += 1
+                        ysvExt0 += 1
                         dyExt0 -= 1.0
                     }
                 } else {
-                    ysv_ext2 = ysb
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
-                    dy_ext2 = dy0 - 4 * SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    ysvExt2 = ysb
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
+                    dyExt2 = dy0 - 4 * SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                     dyExt0 = dyExt1
                 }
 
                 if (c and 0x04 != 0.toByte()) {
-                    zsv_ext2 = zsb + 1
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
-                    dz_ext2 = dz0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
-                    dzExt0 = dz_ext1
+                    zsvExt2 = zsb + 1
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
+                    dzExt2 = dz0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
+                    dzExt0 = dzExt1
                     if (c and 0x03 != 0x03.toByte()) {
                         if (c and 0x03 == 0.toByte()) {
-                            zsv_ext0 += 1
+                            zsvExt0 += 1
                             dzExt0 -= 1.0
                         } else {
-                            zsv_ext1 += 1
-                            dz_ext1 -= 1.0
+                            zsvExt1 += 1
+                            dzExt1 -= 1.0
                         }
                     } else {
-                        zsv_ext2 += 1
-                        dz_ext2 -= 1.0
+                        zsvExt2 += 1
+                        dzExt2 -= 1.0
                     }
                 } else {
-                    zsv_ext2 = zsb
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
-                    dz_ext2 = dz0 - 4 * SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
-                    dzExt0 = dz_ext1
+                    zsvExt2 = zsb
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
+                    dzExt2 = dz0 - 4 * SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
+                    dzExt0 = dzExt1
                 }
 
                 if (c and 0x08 != 0.toByte()) {
-                    wsv_ext1 = wsb + 1
-                    wsv_ext0 = wsv_ext1
-                    wsv_ext2 = wsb + 2
-                    dw_ext1 = dw0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dwExt0 = dw_ext1
-                    dw_ext2 = dw0 - 2 - 4 * SQUISH_CONSTANT_4D
+                    wsvExt1 = wsb + 1
+                    wsvExt0 = wsvExt1
+                    wsvExt2 = wsb + 2
+                    dwExt1 = dw0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dwExt0 = dwExt1
+                    dwExt2 = dw0 - 2 - 4 * SQUISH_CONSTANT_4D
                 } else {
-                    wsv_ext2 = wsb
-                    wsv_ext1 = wsv_ext2
-                    wsv_ext0 = wsv_ext1
-                    dw_ext2 = dw0 - 4 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw_ext2
-                    dwExt0 = dw_ext1
+                    wsvExt2 = wsb
+                    wsvExt1 = wsvExt2
+                    wsvExt0 = wsvExt1
+                    dwExt2 = dw0 - 4 * SQUISH_CONSTANT_4D
+                    dwExt1 = dwExt2
+                    dwExt0 = dwExt1
                 }
             } else { //(1,1,1,1) is not one of the closest two pentachoron vertices.
                 val c = aPoint and bPoint //Our three extra vertices are determined by the closest two.
 
                 if (c and 0x01 != 0.toByte()) {
-                    xsv_ext2 = xsb + 1
-                    xsv_ext0 = xsv_ext2
-                    xsv_ext1 = xsb + 2
+                    xsvExt2 = xsb + 1
+                    xsvExt0 = xsvExt2
+                    xsvExt1 = xsb + 2
                     dxExt0 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
                     dxExt1 = dx0 - 2 - 3 * SQUISH_CONSTANT_4D
-                    dx_ext2 = dx0 - 1 - 3 * SQUISH_CONSTANT_4D
+                    dxExt2 = dx0 - 1 - 3 * SQUISH_CONSTANT_4D
                 } else {
-                    xsv_ext2 = xsb
-                    xsv_ext1 = xsv_ext2
-                    xsv_ext0 = xsv_ext1
+                    xsvExt2 = xsb
+                    xsvExt1 = xsvExt2
+                    xsvExt0 = xsvExt1
                     dxExt0 = dx0 - 2 * SQUISH_CONSTANT_4D
-                    dx_ext2 = dx0 - 3 * SQUISH_CONSTANT_4D
-                    dxExt1 = dx_ext2
+                    dxExt2 = dx0 - 3 * SQUISH_CONSTANT_4D
+                    dxExt1 = dxExt2
                 }
 
                 if (c and 0x02 != 0.toByte()) {
-                    ysv_ext2 = ysb + 1
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
+                    ysvExt2 = ysb + 1
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
                     dyExt0 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 1 - 3 * SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    dyExt2 = dy0 - 1 - 3 * SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                     if (c and 0x01 != 0.toByte()) {
-                        ysv_ext2 += 1
-                        dy_ext2 -= 1.0
+                        ysvExt2 += 1
+                        dyExt2 -= 1.0
                     } else {
-                        ysv_ext1 += 1
+                        ysvExt1 += 1
                         dyExt1 -= 1.0
                     }
                 } else {
-                    ysv_ext2 = ysb
-                    ysv_ext1 = ysv_ext2
-                    ysv_ext0 = ysv_ext1
+                    ysvExt2 = ysb
+                    ysvExt1 = ysvExt2
+                    ysvExt0 = ysvExt1
                     dyExt0 = dy0 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 3 * SQUISH_CONSTANT_4D
-                    dyExt1 = dy_ext2
+                    dyExt2 = dy0 - 3 * SQUISH_CONSTANT_4D
+                    dyExt1 = dyExt2
                 }
 
                 if (c and 0x04 != 0.toByte()) {
-                    zsv_ext2 = zsb + 1
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
+                    zsvExt2 = zsb + 1
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
                     dzExt0 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
+                    dzExt2 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
                     if (c and 0x03 != 0.toByte()) {
-                        zsv_ext2 += 1
-                        dz_ext2 -= 1.0
+                        zsvExt2 += 1
+                        dzExt2 -= 1.0
                     } else {
-                        zsv_ext1 += 1
-                        dz_ext1 -= 1.0
+                        zsvExt1 += 1
+                        dzExt1 -= 1.0
                     }
                 } else {
-                    zsv_ext2 = zsb
-                    zsv_ext1 = zsv_ext2
-                    zsv_ext0 = zsv_ext1
+                    zsvExt2 = zsb
+                    zsvExt1 = zsvExt2
+                    zsvExt0 = zsvExt1
                     dzExt0 = dz0 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 3 * SQUISH_CONSTANT_4D
-                    dz_ext1 = dz_ext2
+                    dzExt2 = dz0 - 3 * SQUISH_CONSTANT_4D
+                    dzExt1 = dzExt2
                 }
 
                 if (c and 0x08 != 0.toByte()) {
-                    wsv_ext1 = wsb + 1
-                    wsv_ext0 = wsv_ext1
-                    wsv_ext2 = wsb + 2
+                    wsvExt1 = wsb + 1
+                    wsvExt0 = wsvExt1
+                    wsvExt2 = wsb + 2
                     dwExt0 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw0 - 1 - 3 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
+                    dwExt1 = dw0 - 1 - 3 * SQUISH_CONSTANT_4D
+                    dwExt2 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
                 } else {
-                    wsv_ext2 = wsb
-                    wsv_ext1 = wsv_ext2
-                    wsv_ext0 = wsv_ext1
+                    wsvExt2 = wsb
+                    wsvExt1 = wsvExt2
+                    wsvExt0 = wsvExt1
                     dwExt0 = dw0 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 3 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw_ext2
+                    dwExt2 = dw0 - 3 * SQUISH_CONSTANT_4D
+                    dwExt1 = dwExt2
                 }
             }
 
@@ -1315,26 +1316,26 @@ class OpenSimplexNoise(seed: Long = 0L) {
             var bIsBiggerSide = true
 
             //Decide between (1,1,0,0) and (0,0,1,1)
-            if (xins + yins > zins + wins) {
-                aScore = xins + yins
+            if (xIns + yIns > zIns + wIns) {
+                aScore = xIns + yIns
                 aPoint = 0x03
             } else {
-                aScore = zins + wins
+                aScore = zIns + wIns
                 aPoint = 0x0C
             }
 
             //Decide between (1,0,1,0) and (0,1,0,1)
-            if (xins + zins > yins + wins) {
-                bScore = xins + zins
+            if (xIns + zIns > yIns + wIns) {
+                bScore = xIns + zIns
                 bPoint = 0x05
             } else {
-                bScore = yins + wins
+                bScore = yIns + wIns
                 bPoint = 0x0A
             }
 
             //Closer between (1,0,0,1) and (0,1,1,0) will replace the further of a and b, if closer.
-            if (xins + wins > yins + zins) {
-                val score = xins + wins
+            if (xIns + wIns > yIns + zIns) {
+                val score = xIns + wIns
                 if (aScore >= bScore && score > bScore) {
                     bScore = score
                     bPoint = 0x09
@@ -1343,7 +1344,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
                     aPoint = 0x09
                 }
             } else {
-                val score = yins + zins
+                val score = yIns + zIns
                 if (aScore >= bScore && score > bScore) {
                     bScore = score
                     bPoint = 0x06
@@ -1354,7 +1355,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (1,0,0,0) is closer.
-            val p1 = 2 - inSum + xins
+            val p1 = 2 - inSum + xIns
             if (aScore >= bScore && p1 > bScore) {
                 bScore = p1
                 bPoint = 0x01
@@ -1366,7 +1367,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (0,1,0,0) is closer.
-            val p2 = 2 - inSum + yins
+            val p2 = 2 - inSum + yIns
             if (aScore >= bScore && p2 > bScore) {
                 bScore = p2
                 bPoint = 0x02
@@ -1378,7 +1379,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (0,0,1,0) is closer.
-            val p3 = 2 - inSum + zins
+            val p3 = 2 - inSum + zIns
             if (aScore >= bScore && p3 > bScore) {
                 bScore = p3
                 bPoint = 0x04
@@ -1390,7 +1391,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (0,0,0,1) is closer.
-            val p4 = 2 - inSum + wins
+            val p4 = 2 - inSum + wIns
             if (aScore >= bScore && p4 > bScore) {
                 bPoint = 0x08
                 bIsBiggerSide = false
@@ -1405,150 +1406,150 @@ class OpenSimplexNoise(seed: Long = 0L) {
                     val c1 = aPoint or bPoint
                     val c2 = aPoint and bPoint
                     if (c1 and 0x01 == 0.toByte()) {
-                        xsv_ext0 = xsb
-                        xsv_ext1 = xsb - 1
+                        xsvExt0 = xsb
+                        xsvExt1 = xsb - 1
                         dxExt0 = dx0 - 3 * SQUISH_CONSTANT_4D
                         dxExt1 = dx0 + 1 - 2 * SQUISH_CONSTANT_4D
                     } else {
-                        xsv_ext1 = xsb + 1
-                        xsv_ext0 = xsv_ext1
+                        xsvExt1 = xsb + 1
+                        xsvExt0 = xsvExt1
                         dxExt0 = dx0 - 1 - 3 * SQUISH_CONSTANT_4D
                         dxExt1 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
                     }
 
                     if (c1 and 0x02 == 0.toByte()) {
-                        ysv_ext0 = ysb
-                        ysv_ext1 = ysb - 1
+                        ysvExt0 = ysb
+                        ysvExt1 = ysb - 1
                         dyExt0 = dy0 - 3 * SQUISH_CONSTANT_4D
                         dyExt1 = dy0 + 1 - 2 * SQUISH_CONSTANT_4D
                     } else {
-                        ysv_ext1 = ysb + 1
-                        ysv_ext0 = ysv_ext1
+                        ysvExt1 = ysb + 1
+                        ysvExt0 = ysvExt1
                         dyExt0 = dy0 - 1 - 3 * SQUISH_CONSTANT_4D
                         dyExt1 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
                     }
 
                     if (c1 and 0x04 == 0.toByte()) {
-                        zsv_ext0 = zsb
-                        zsv_ext1 = zsb - 1
+                        zsvExt0 = zsb
+                        zsvExt1 = zsb - 1
                         dzExt0 = dz0 - 3 * SQUISH_CONSTANT_4D
-                        dz_ext1 = dz0 + 1 - 2 * SQUISH_CONSTANT_4D
+                        dzExt1 = dz0 + 1 - 2 * SQUISH_CONSTANT_4D
                     } else {
-                        zsv_ext1 = zsb + 1
-                        zsv_ext0 = zsv_ext1
+                        zsvExt1 = zsb + 1
+                        zsvExt0 = zsvExt1
                         dzExt0 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
-                        dz_ext1 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
+                        dzExt1 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
                     }
 
                     if (c1 and 0x08 == 0.toByte()) {
-                        wsv_ext0 = wsb
-                        wsv_ext1 = wsb - 1
+                        wsvExt0 = wsb
+                        wsvExt1 = wsb - 1
                         dwExt0 = dw0 - 3 * SQUISH_CONSTANT_4D
-                        dw_ext1 = dw0 + 1 - 2 * SQUISH_CONSTANT_4D
+                        dwExt1 = dw0 + 1 - 2 * SQUISH_CONSTANT_4D
                     } else {
-                        wsv_ext1 = wsb + 1
-                        wsv_ext0 = wsv_ext1
+                        wsvExt1 = wsb + 1
+                        wsvExt0 = wsvExt1
                         dwExt0 = dw0 - 1 - 3 * SQUISH_CONSTANT_4D
-                        dw_ext1 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
+                        dwExt1 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
                     }
 
                     //One combination is a permutation of (0,0,0,2) based on c2
-                    xsv_ext2 = xsb
-                    ysv_ext2 = ysb
-                    zsv_ext2 = zsb
-                    wsv_ext2 = wsb
-                    dx_ext2 = dx0 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 2 * SQUISH_CONSTANT_4D
+                    xsvExt2 = xsb
+                    ysvExt2 = ysb
+                    zsvExt2 = zsb
+                    wsvExt2 = wsb
+                    dxExt2 = dx0 - 2 * SQUISH_CONSTANT_4D
+                    dyExt2 = dy0 - 2 * SQUISH_CONSTANT_4D
+                    dzExt2 = dz0 - 2 * SQUISH_CONSTANT_4D
+                    dwExt2 = dw0 - 2 * SQUISH_CONSTANT_4D
                     if (c2 and 0x01 != 0.toByte()) {
-                        xsv_ext2 += 2
-                        dx_ext2 -= 2.0
+                        xsvExt2 += 2
+                        dxExt2 -= 2.0
                     } else if (c2 and 0x02 != 0.toByte()) {
-                        ysv_ext2 += 2
-                        dy_ext2 -= 2.0
+                        ysvExt2 += 2
+                        dyExt2 -= 2.0
                     } else if (c2 and 0x04 != 0.toByte()) {
-                        zsv_ext2 += 2
-                        dz_ext2 -= 2.0
+                        zsvExt2 += 2
+                        dzExt2 -= 2.0
                     } else {
-                        wsv_ext2 += 2
-                        dw_ext2 -= 2.0
+                        wsvExt2 += 2
+                        dwExt2 -= 2.0
                     }
 
                 } else { //Both closest points on the smaller side
                     //One of the two extra points is (0,0,0,0)
-                    xsv_ext2 = xsb
-                    ysv_ext2 = ysb
-                    zsv_ext2 = zsb
-                    wsv_ext2 = wsb
-                    dx_ext2 = dx0
-                    dy_ext2 = dy0
-                    dz_ext2 = dz0
-                    dw_ext2 = dw0
+                    xsvExt2 = xsb
+                    ysvExt2 = ysb
+                    zsvExt2 = zsb
+                    wsvExt2 = wsb
+                    dxExt2 = dx0
+                    dyExt2 = dy0
+                    dzExt2 = dz0
+                    dwExt2 = dw0
 
                     //Other two points are based on the omitted axes.
                     val c = aPoint or bPoint
 
                     if (c and 0x01 == 0.toByte()) {
-                        xsv_ext0 = xsb - 1
-                        xsv_ext1 = xsb
+                        xsvExt0 = xsb - 1
+                        xsvExt1 = xsb
                         dxExt0 = dx0 + 1 - SQUISH_CONSTANT_4D
                         dxExt1 = dx0 - SQUISH_CONSTANT_4D
                     } else {
-                        xsv_ext1 = xsb + 1
-                        xsv_ext0 = xsv_ext1
+                        xsvExt1 = xsb + 1
+                        xsvExt0 = xsvExt1
                         dxExt1 = dx0 - 1 - SQUISH_CONSTANT_4D
                         dxExt0 = dxExt1
                     }
 
                     if (c and 0x02 == 0.toByte()) {
-                        ysv_ext1 = ysb
-                        ysv_ext0 = ysv_ext1
+                        ysvExt1 = ysb
+                        ysvExt0 = ysvExt1
                         dyExt1 = dy0 - SQUISH_CONSTANT_4D
                         dyExt0 = dyExt1
                         if (c and 0x01 == 0x01.toByte()) {
-                            ysv_ext0 -= 1
+                            ysvExt0 -= 1
                             dyExt0 += 1.0
                         } else {
-                            ysv_ext1 -= 1
+                            ysvExt1 -= 1
                             dyExt1 += 1.0
                         }
                     } else {
-                        ysv_ext1 = ysb + 1
-                        ysv_ext0 = ysv_ext1
+                        ysvExt1 = ysb + 1
+                        ysvExt0 = ysvExt1
                         dyExt1 = dy0 - 1 - SQUISH_CONSTANT_4D
                         dyExt0 = dyExt1
                     }
 
                     if (c and 0x04 == 0.toByte()) {
-                        zsv_ext1 = zsb
-                        zsv_ext0 = zsv_ext1
-                        dz_ext1 = dz0 - SQUISH_CONSTANT_4D
-                        dzExt0 = dz_ext1
+                        zsvExt1 = zsb
+                        zsvExt0 = zsvExt1
+                        dzExt1 = dz0 - SQUISH_CONSTANT_4D
+                        dzExt0 = dzExt1
                         if (c and 0x03 == 0x03.toByte()) {
-                            zsv_ext0 -= 1
+                            zsvExt0 -= 1
                             dzExt0 += 1.0
                         } else {
-                            zsv_ext1 -= 1
-                            dz_ext1 += 1.0
+                            zsvExt1 -= 1
+                            dzExt1 += 1.0
                         }
                     } else {
-                        zsv_ext1 = zsb + 1
-                        zsv_ext0 = zsv_ext1
-                        dz_ext1 = dz0 - 1 - SQUISH_CONSTANT_4D
-                        dzExt0 = dz_ext1
+                        zsvExt1 = zsb + 1
+                        zsvExt0 = zsvExt1
+                        dzExt1 = dz0 - 1 - SQUISH_CONSTANT_4D
+                        dzExt0 = dzExt1
                     }
 
                     if (c and 0x08 == 0.toByte()) {
-                        wsv_ext0 = wsb
-                        wsv_ext1 = wsb - 1
+                        wsvExt0 = wsb
+                        wsvExt1 = wsb - 1
                         dwExt0 = dw0 - SQUISH_CONSTANT_4D
-                        dw_ext1 = dw0 + 1 - SQUISH_CONSTANT_4D
+                        dwExt1 = dw0 + 1 - SQUISH_CONSTANT_4D
                     } else {
-                        wsv_ext1 = wsb + 1
-                        wsv_ext0 = wsv_ext1
-                        dw_ext1 = dw0 - 1 - SQUISH_CONSTANT_4D
-                        dwExt0 = dw_ext1
+                        wsvExt1 = wsb + 1
+                        wsvExt0 = wsvExt1
+                        dwExt1 = dw0 - 1 - SQUISH_CONSTANT_4D
+                        dwExt0 = dwExt1
                     }
 
                 }
@@ -1565,88 +1566,88 @@ class OpenSimplexNoise(seed: Long = 0L) {
 
                 //Two contributions are the bigger-sided point with each 0 replaced with -1.
                 if (c1 and 0x01 == 0.toByte()) {
-                    xsv_ext0 = xsb - 1
-                    xsv_ext1 = xsb
+                    xsvExt0 = xsb - 1
+                    xsvExt1 = xsb
                     dxExt0 = dx0 + 1 - SQUISH_CONSTANT_4D
                     dxExt1 = dx0 - SQUISH_CONSTANT_4D
                 } else {
-                    xsv_ext1 = xsb + 1
-                    xsv_ext0 = xsv_ext1
+                    xsvExt1 = xsb + 1
+                    xsvExt0 = xsvExt1
                     dxExt1 = dx0 - 1 - SQUISH_CONSTANT_4D
                     dxExt0 = dxExt1
                 }
 
                 if (c1 and 0x02 == 0.toByte()) {
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
                     dyExt1 = dy0 - SQUISH_CONSTANT_4D
                     dyExt0 = dyExt1
                     if (c1 and 0x01 == 0x01.toByte()) {
-                        ysv_ext0 -= 1
+                        ysvExt0 -= 1
                         dyExt0 += 1.0
                     } else {
-                        ysv_ext1 -= 1
+                        ysvExt1 -= 1
                         dyExt1 += 1.0
                     }
                 } else {
-                    ysv_ext1 = ysb + 1
-                    ysv_ext0 = ysv_ext1
+                    ysvExt1 = ysb + 1
+                    ysvExt0 = ysvExt1
                     dyExt1 = dy0 - 1 - SQUISH_CONSTANT_4D
                     dyExt0 = dyExt1
                 }
 
                 if (c1 and 0x04 == 0.toByte()) {
-                    zsv_ext1 = zsb
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - SQUISH_CONSTANT_4D
-                    dzExt0 = dz_ext1
+                    zsvExt1 = zsb
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - SQUISH_CONSTANT_4D
+                    dzExt0 = dzExt1
                     if (c1 and 0x03 == 0x03.toByte()) {
-                        zsv_ext0 -= 1
+                        zsvExt0 -= 1
                         dzExt0 += 1.0
                     } else {
-                        zsv_ext1 -= 1
-                        dz_ext1 += 1.0
+                        zsvExt1 -= 1
+                        dzExt1 += 1.0
                     }
                 } else {
-                    zsv_ext1 = zsb + 1
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - 1 - SQUISH_CONSTANT_4D
-                    dzExt0 = dz_ext1
+                    zsvExt1 = zsb + 1
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - 1 - SQUISH_CONSTANT_4D
+                    dzExt0 = dzExt1
                 }
 
                 if (c1 and 0x08 == 0.toByte()) {
-                    wsv_ext0 = wsb
-                    wsv_ext1 = wsb - 1
+                    wsvExt0 = wsb
+                    wsvExt1 = wsb - 1
                     dwExt0 = dw0 - SQUISH_CONSTANT_4D
-                    dw_ext1 = dw0 + 1 - SQUISH_CONSTANT_4D
+                    dwExt1 = dw0 + 1 - SQUISH_CONSTANT_4D
                 } else {
-                    wsv_ext1 = wsb + 1
-                    wsv_ext0 = wsv_ext1
-                    dw_ext1 = dw0 - 1 - SQUISH_CONSTANT_4D
-                    dwExt0 = dw_ext1
+                    wsvExt1 = wsb + 1
+                    wsvExt0 = wsvExt1
+                    dwExt1 = dw0 - 1 - SQUISH_CONSTANT_4D
+                    dwExt0 = dwExt1
                 }
 
                 //One contribution is a permutation of (0,0,0,2) based on the smaller-sided point
-                xsv_ext2 = xsb
-                ysv_ext2 = ysb
-                zsv_ext2 = zsb
-                wsv_ext2 = wsb
-                dx_ext2 = dx0 - 2 * SQUISH_CONSTANT_4D
-                dy_ext2 = dy0 - 2 * SQUISH_CONSTANT_4D
-                dz_ext2 = dz0 - 2 * SQUISH_CONSTANT_4D
-                dw_ext2 = dw0 - 2 * SQUISH_CONSTANT_4D
+                xsvExt2 = xsb
+                ysvExt2 = ysb
+                zsvExt2 = zsb
+                wsvExt2 = wsb
+                dxExt2 = dx0 - 2 * SQUISH_CONSTANT_4D
+                dyExt2 = dy0 - 2 * SQUISH_CONSTANT_4D
+                dzExt2 = dz0 - 2 * SQUISH_CONSTANT_4D
+                dwExt2 = dw0 - 2 * SQUISH_CONSTANT_4D
                 if (c2 and 0x01 != 0.toByte()) {
-                    xsv_ext2 += 2
-                    dx_ext2 -= 2.0
+                    xsvExt2 += 2
+                    dxExt2 -= 2.0
                 } else if (c2 and 0x02 != 0.toByte()) {
-                    ysv_ext2 += 2
-                    dy_ext2 -= 2.0
+                    ysvExt2 += 2
+                    dyExt2 -= 2.0
                 } else if (c2 and 0x04 != 0.toByte()) {
-                    zsv_ext2 += 2
-                    dz_ext2 -= 2.0
+                    zsvExt2 += 2
+                    dzExt2 -= 2.0
                 } else {
-                    wsv_ext2 += 2
-                    dw_ext2 -= 2.0
+                    wsvExt2 += 2
+                    dwExt2 -= 2.0
                 }
             }
 
@@ -1760,26 +1761,26 @@ class OpenSimplexNoise(seed: Long = 0L) {
             var bIsBiggerSide = true
 
             //Decide between (0,0,1,1) and (1,1,0,0)
-            if (xins + yins < zins + wins) {
-                aScore = xins + yins
+            if (xIns + yIns < zIns + wIns) {
+                aScore = xIns + yIns
                 aPoint = 0x0C
             } else {
-                aScore = zins + wins
+                aScore = zIns + wIns
                 aPoint = 0x03
             }
 
             //Decide between (0,1,0,1) and (1,0,1,0)
-            if (xins + zins < yins + wins) {
-                bScore = xins + zins
+            if (xIns + zIns < yIns + wIns) {
+                bScore = xIns + zIns
                 bPoint = 0x0A
             } else {
-                bScore = yins + wins
+                bScore = yIns + wIns
                 bPoint = 0x05
             }
 
             //Closer between (0,1,1,0) and (1,0,0,1) will replace the further of a and b, if closer.
-            if (xins + wins < yins + zins) {
-                val score = xins + wins
+            if (xIns + wIns < yIns + zIns) {
+                val score = xIns + wIns
                 if (aScore <= bScore && score < bScore) {
                     bScore = score
                     bPoint = 0x06
@@ -1788,7 +1789,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
                     aPoint = 0x06
                 }
             } else {
-                val score = yins + zins
+                val score = yIns + zIns
                 if (aScore <= bScore && score < bScore) {
                     bScore = score
                     bPoint = 0x09
@@ -1799,7 +1800,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (0,1,1,1) is closer.
-            val p1 = 3 - inSum + xins
+            val p1 = 3 - inSum + xIns
             if (aScore <= bScore && p1 < bScore) {
                 bScore = p1
                 bPoint = 0x0E
@@ -1811,7 +1812,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (1,0,1,1) is closer.
-            val p2 = 3 - inSum + yins
+            val p2 = 3 - inSum + yIns
             if (aScore <= bScore && p2 < bScore) {
                 bScore = p2
                 bPoint = 0x0D
@@ -1823,7 +1824,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (1,1,0,1) is closer.
-            val p3 = 3 - inSum + zins
+            val p3 = 3 - inSum + zIns
             if (aScore <= bScore && p3 < bScore) {
                 bScore = p3
                 bPoint = 0x0B
@@ -1835,7 +1836,7 @@ class OpenSimplexNoise(seed: Long = 0L) {
             }
 
             //Decide if (1,1,1,0) is closer.
-            val p4 = 3 - inSum + wins
+            val p4 = 3 - inSum + wIns
             if (aScore <= bScore && p4 < bScore) {
                 bPoint = 0x07
                 bIsBiggerSide = false
@@ -1851,140 +1852,140 @@ class OpenSimplexNoise(seed: Long = 0L) {
                     val c2 = aPoint or bPoint
 
                     //Two contributions are permutations of (0,0,0,1) and (0,0,0,2) based on c1
-                    xsv_ext1 = xsb
-                    xsv_ext0 = xsv_ext1
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
-                    zsv_ext1 = zsb
-                    zsv_ext0 = zsv_ext1
-                    wsv_ext1 = wsb
-                    wsv_ext0 = wsv_ext1
+                    xsvExt1 = xsb
+                    xsvExt0 = xsvExt1
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
+                    zsvExt1 = zsb
+                    zsvExt0 = zsvExt1
+                    wsvExt1 = wsb
+                    wsvExt0 = wsvExt1
                     dxExt0 = dx0 - SQUISH_CONSTANT_4D
                     dyExt0 = dy0 - SQUISH_CONSTANT_4D
                     dzExt0 = dz0 - SQUISH_CONSTANT_4D
                     dwExt0 = dw0 - SQUISH_CONSTANT_4D
                     dxExt1 = dx0 - 2 * SQUISH_CONSTANT_4D
                     dyExt1 = dy0 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext1 = dz0 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw0 - 2 * SQUISH_CONSTANT_4D
+                    dzExt1 = dz0 - 2 * SQUISH_CONSTANT_4D
+                    dwExt1 = dw0 - 2 * SQUISH_CONSTANT_4D
                     if (c1 and 0x01 != 0.toByte()) {
-                        xsv_ext0 += 1
+                        xsvExt0 += 1
                         dxExt0 -= 1.0
-                        xsv_ext1 += 2
+                        xsvExt1 += 2
                         dxExt1 -= 2.0
                     } else if (c1 and 0x02 != 0.toByte()) {
-                        ysv_ext0 += 1
+                        ysvExt0 += 1
                         dyExt0 -= 1.0
-                        ysv_ext1 += 2
+                        ysvExt1 += 2
                         dyExt1 -= 2.0
                     } else if (c1 and 0x04 != 0.toByte()) {
-                        zsv_ext0 += 1
+                        zsvExt0 += 1
                         dzExt0 -= 1.0
-                        zsv_ext1 += 2
-                        dz_ext1 -= 2.0
+                        zsvExt1 += 2
+                        dzExt1 -= 2.0
                     } else {
-                        wsv_ext0 += 1
+                        wsvExt0 += 1
                         dwExt0 -= 1.0
-                        wsv_ext1 += 2
-                        dw_ext1 -= 2.0
+                        wsvExt1 += 2
+                        dwExt1 -= 2.0
                     }
 
                     //One contribution is a permutation of (1,1,1,-1) based on c2
-                    xsv_ext2 = xsb + 1
-                    ysv_ext2 = ysb + 1
-                    zsv_ext2 = zsb + 1
-                    wsv_ext2 = wsb + 1
-                    dx_ext2 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
+                    xsvExt2 = xsb + 1
+                    ysvExt2 = ysb + 1
+                    zsvExt2 = zsb + 1
+                    wsvExt2 = wsb + 1
+                    dxExt2 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
+                    dyExt2 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
+                    dzExt2 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
+                    dwExt2 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
                     if (c2 and 0x01 == 0.toByte()) {
-                        xsv_ext2 -= 2
-                        dx_ext2 += 2.0
+                        xsvExt2 -= 2
+                        dxExt2 += 2.0
                     } else if (c2 and 0x02 == 0.toByte()) {
-                        ysv_ext2 -= 2
-                        dy_ext2 += 2.0
+                        ysvExt2 -= 2
+                        dyExt2 += 2.0
                     } else if (c2 and 0x04 == 0.toByte()) {
-                        zsv_ext2 -= 2
-                        dz_ext2 += 2.0
+                        zsvExt2 -= 2
+                        dzExt2 += 2.0
                     } else {
-                        wsv_ext2 -= 2
-                        dw_ext2 += 2.0
+                        wsvExt2 -= 2
+                        dwExt2 += 2.0
                     }
                 } else { //Both closest points on the smaller side
                     //One of the two extra points is (1,1,1,1)
-                    xsv_ext2 = xsb + 1
-                    ysv_ext2 = ysb + 1
-                    zsv_ext2 = zsb + 1
-                    wsv_ext2 = wsb + 1
-                    dx_ext2 = dx0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dy_ext2 = dy0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dz_ext2 = dz0 - 1 - 4 * SQUISH_CONSTANT_4D
-                    dw_ext2 = dw0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    xsvExt2 = xsb + 1
+                    ysvExt2 = ysb + 1
+                    zsvExt2 = zsb + 1
+                    wsvExt2 = wsb + 1
+                    dxExt2 = dx0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dyExt2 = dy0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dzExt2 = dz0 - 1 - 4 * SQUISH_CONSTANT_4D
+                    dwExt2 = dw0 - 1 - 4 * SQUISH_CONSTANT_4D
 
                     //Other two points are based on the shared axes.
                     val c = aPoint and bPoint
 
                     if (c and 0x01 != 0.toByte()) {
-                        xsv_ext0 = xsb + 2
-                        xsv_ext1 = xsb + 1
+                        xsvExt0 = xsb + 2
+                        xsvExt1 = xsb + 1
                         dxExt0 = dx0 - 2 - 3 * SQUISH_CONSTANT_4D
                         dxExt1 = dx0 - 1 - 3 * SQUISH_CONSTANT_4D
                     } else {
-                        xsv_ext1 = xsb
-                        xsv_ext0 = xsv_ext1
+                        xsvExt1 = xsb
+                        xsvExt0 = xsvExt1
                         dxExt1 = dx0 - 3 * SQUISH_CONSTANT_4D
                         dxExt0 = dxExt1
                     }
 
                     if (c and 0x02 != 0.toByte()) {
-                        ysv_ext1 = ysb + 1
-                        ysv_ext0 = ysv_ext1
+                        ysvExt1 = ysb + 1
+                        ysvExt0 = ysvExt1
                         dyExt1 = dy0 - 1 - 3 * SQUISH_CONSTANT_4D
                         dyExt0 = dyExt1
                         if (c and 0x01 == 0.toByte()) {
-                            ysv_ext0 += 1
+                            ysvExt0 += 1
                             dyExt0 -= 1.0
                         } else {
-                            ysv_ext1 += 1
+                            ysvExt1 += 1
                             dyExt1 -= 1.0
                         }
                     } else {
-                        ysv_ext1 = ysb
-                        ysv_ext0 = ysv_ext1
+                        ysvExt1 = ysb
+                        ysvExt0 = ysvExt1
                         dyExt1 = dy0 - 3 * SQUISH_CONSTANT_4D
                         dyExt0 = dyExt1
                     }
 
                     if (c and 0x04 != 0.toByte()) {
-                        zsv_ext1 = zsb + 1
-                        zsv_ext0 = zsv_ext1
-                        dz_ext1 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
-                        dzExt0 = dz_ext1
+                        zsvExt1 = zsb + 1
+                        zsvExt0 = zsvExt1
+                        dzExt1 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
+                        dzExt0 = dzExt1
                         if (c and 0x03 == 0.toByte()) {
-                            zsv_ext0 += 1
+                            zsvExt0 += 1
                             dzExt0 -= 1.0
                         } else {
-                            zsv_ext1 += 1
-                            dz_ext1 -= 1.0
+                            zsvExt1 += 1
+                            dzExt1 -= 1.0
                         }
                     } else {
-                        zsv_ext1 = zsb
-                        zsv_ext0 = zsv_ext1
-                        dz_ext1 = dz0 - 3 * SQUISH_CONSTANT_4D
-                        dzExt0 = dz_ext1
+                        zsvExt1 = zsb
+                        zsvExt0 = zsvExt1
+                        dzExt1 = dz0 - 3 * SQUISH_CONSTANT_4D
+                        dzExt0 = dzExt1
                     }
 
                     if (c and 0x08 != 0.toByte()) {
-                        wsv_ext0 = wsb + 1
-                        wsv_ext1 = wsb + 2
+                        wsvExt0 = wsb + 1
+                        wsvExt1 = wsb + 2
                         dwExt0 = dw0 - 1 - 3 * SQUISH_CONSTANT_4D
-                        dw_ext1 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
+                        dwExt1 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
                     } else {
-                        wsv_ext1 = wsb
-                        wsv_ext0 = wsv_ext1
-                        dw_ext1 = dw0 - 3 * SQUISH_CONSTANT_4D
-                        dwExt0 = dw_ext1
+                        wsvExt1 = wsb
+                        wsvExt0 = wsvExt1
+                        dwExt1 = dw0 - 3 * SQUISH_CONSTANT_4D
+                        dwExt0 = dwExt1
                     }
                 }
             } else { //One point on each "side"
@@ -2000,88 +2001,88 @@ class OpenSimplexNoise(seed: Long = 0L) {
 
                 //Two contributions are the bigger-sided point with each 1 replaced with 2.
                 if (c1 and 0x01 != 0.toByte()) {
-                    xsv_ext0 = xsb + 2
-                    xsv_ext1 = xsb + 1
+                    xsvExt0 = xsb + 2
+                    xsvExt1 = xsb + 1
                     dxExt0 = dx0 - 2 - 3 * SQUISH_CONSTANT_4D
                     dxExt1 = dx0 - 1 - 3 * SQUISH_CONSTANT_4D
                 } else {
-                    xsv_ext1 = xsb
-                    xsv_ext0 = xsv_ext1
+                    xsvExt1 = xsb
+                    xsvExt0 = xsvExt1
                     dxExt1 = dx0 - 3 * SQUISH_CONSTANT_4D
                     dxExt0 = dxExt1
                 }
 
                 if (c1 and 0x02 != 0.toByte()) {
-                    ysv_ext1 = ysb + 1
-                    ysv_ext0 = ysv_ext1
+                    ysvExt1 = ysb + 1
+                    ysvExt0 = ysvExt1
                     dyExt1 = dy0 - 1 - 3 * SQUISH_CONSTANT_4D
                     dyExt0 = dyExt1
                     if (c1 and 0x01 == 0.toByte()) {
-                        ysv_ext0 += 1
+                        ysvExt0 += 1
                         dyExt0 -= 1.0
                     } else {
-                        ysv_ext1 += 1
+                        ysvExt1 += 1
                         dyExt1 -= 1.0
                     }
                 } else {
-                    ysv_ext1 = ysb
-                    ysv_ext0 = ysv_ext1
+                    ysvExt1 = ysb
+                    ysvExt0 = ysvExt1
                     dyExt1 = dy0 - 3 * SQUISH_CONSTANT_4D
                     dyExt0 = dyExt1
                 }
 
                 if (c1 and 0x04 != 0.toByte()) {
-                    zsv_ext1 = zsb + 1
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
-                    dzExt0 = dz_ext1
+                    zsvExt1 = zsb + 1
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - 1 - 3 * SQUISH_CONSTANT_4D
+                    dzExt0 = dzExt1
                     if (c1 and 0x03 == 0.toByte()) {
-                        zsv_ext0 += 1
+                        zsvExt0 += 1
                         dzExt0 -= 1.0
                     } else {
-                        zsv_ext1 += 1
-                        dz_ext1 -= 1.0
+                        zsvExt1 += 1
+                        dzExt1 -= 1.0
                     }
                 } else {
-                    zsv_ext1 = zsb
-                    zsv_ext0 = zsv_ext1
-                    dz_ext1 = dz0 - 3 * SQUISH_CONSTANT_4D
-                    dzExt0 = dz_ext1
+                    zsvExt1 = zsb
+                    zsvExt0 = zsvExt1
+                    dzExt1 = dz0 - 3 * SQUISH_CONSTANT_4D
+                    dzExt0 = dzExt1
                 }
 
                 if (c1 and 0x08 != 0.toByte()) {
-                    wsv_ext0 = wsb + 1
-                    wsv_ext1 = wsb + 2
+                    wsvExt0 = wsb + 1
+                    wsvExt1 = wsb + 2
                     dwExt0 = dw0 - 1 - 3 * SQUISH_CONSTANT_4D
-                    dw_ext1 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
+                    dwExt1 = dw0 - 2 - 3 * SQUISH_CONSTANT_4D
                 } else {
-                    wsv_ext1 = wsb
-                    wsv_ext0 = wsv_ext1
-                    dw_ext1 = dw0 - 3 * SQUISH_CONSTANT_4D
-                    dwExt0 = dw_ext1
+                    wsvExt1 = wsb
+                    wsvExt0 = wsvExt1
+                    dwExt1 = dw0 - 3 * SQUISH_CONSTANT_4D
+                    dwExt0 = dwExt1
                 }
 
                 //One contribution is a permutation of (1,1,1,-1) based on the smaller-sided point
-                xsv_ext2 = xsb + 1
-                ysv_ext2 = ysb + 1
-                zsv_ext2 = zsb + 1
-                wsv_ext2 = wsb + 1
-                dx_ext2 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
-                dy_ext2 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
-                dz_ext2 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
-                dw_ext2 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
+                xsvExt2 = xsb + 1
+                ysvExt2 = ysb + 1
+                zsvExt2 = zsb + 1
+                wsvExt2 = wsb + 1
+                dxExt2 = dx0 - 1 - 2 * SQUISH_CONSTANT_4D
+                dyExt2 = dy0 - 1 - 2 * SQUISH_CONSTANT_4D
+                dzExt2 = dz0 - 1 - 2 * SQUISH_CONSTANT_4D
+                dwExt2 = dw0 - 1 - 2 * SQUISH_CONSTANT_4D
                 if (c2 and 0x01 == 0.toByte()) {
-                    xsv_ext2 -= 2
-                    dx_ext2 += 2.0
+                    xsvExt2 -= 2
+                    dxExt2 += 2.0
                 } else if (c2 and 0x02 == 0.toByte()) {
-                    ysv_ext2 -= 2
-                    dy_ext2 += 2.0
+                    ysvExt2 -= 2
+                    dyExt2 += 2.0
                 } else if (c2 and 0x04 == 0.toByte()) {
-                    zsv_ext2 -= 2
-                    dz_ext2 += 2.0
+                    zsvExt2 -= 2
+                    dzExt2 += 2.0
                 } else {
-                    wsv_ext2 -= 2
-                    dw_ext2 += 2.0
+                    wsvExt2 -= 2
+                    dwExt2 += 2.0
                 }
             }
 
@@ -2192,21 +2193,21 @@ class OpenSimplexNoise(seed: Long = 0L) {
         var attnExt0 = 2.0 - dxExt0 * dxExt0 - dyExt0 * dyExt0 - dzExt0 * dzExt0 - dwExt0 * dwExt0
         if (attnExt0 > 0) {
             attnExt0 *= attnExt0
-            value += attnExt0 * attnExt0 * extrapolate(xsv_ext0, ysv_ext0, zsv_ext0, wsv_ext0, dxExt0, dyExt0, dzExt0, dwExt0)
+            value += attnExt0 * attnExt0 * extrapolate(xsvExt0, ysvExt0, zsvExt0, wsvExt0, dxExt0, dyExt0, dzExt0, dwExt0)
         }
 
         //Second extra vertex
-        var attnExt1 = 2.0 - dxExt1 * dxExt1 - dyExt1 * dyExt1 - dz_ext1 * dz_ext1 - dw_ext1 * dw_ext1
+        var attnExt1 = 2.0 - dxExt1 * dxExt1 - dyExt1 * dyExt1 - dzExt1 * dzExt1 - dwExt1 * dwExt1
         if (attnExt1 > 0) {
             attnExt1 *= attnExt1
-            value += attnExt1 * attnExt1 * extrapolate(xsv_ext1, ysv_ext1, zsv_ext1, wsv_ext1, dxExt1, dyExt1, dz_ext1, dw_ext1)
+            value += attnExt1 * attnExt1 * extrapolate(xsvExt1, ysvExt1, zsvExt1, wsvExt1, dxExt1, dyExt1, dzExt1, dwExt1)
         }
 
         //Third extra vertex
-        var attnExt2 = 2.0 - dx_ext2 * dx_ext2 - dy_ext2 * dy_ext2 - dz_ext2 * dz_ext2 - dw_ext2 * dw_ext2
+        var attnExt2 = 2.0 - dxExt2 * dxExt2 - dyExt2 * dyExt2 - dzExt2 * dzExt2 - dwExt2 * dwExt2
         if (attnExt2 > 0) {
             attnExt2 *= attnExt2
-            value += attnExt2 * attnExt2 * extrapolate(xsv_ext2, ysv_ext2, zsv_ext2, wsv_ext2, dx_ext2, dy_ext2, dz_ext2, dw_ext2)
+            value += attnExt2 * attnExt2 * extrapolate(xsvExt2, ysvExt2, zsvExt2, wsvExt2, dxExt2, dyExt2, dzExt2, dwExt2)
         }
 
         return value / NORM_CONSTANT_4D
