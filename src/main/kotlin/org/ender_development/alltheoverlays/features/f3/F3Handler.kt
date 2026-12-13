@@ -1,3 +1,8 @@
+/*
+ * Copyright (c) 2026 Ender-Development.org
+ * SPDX-License-Identifier: LGPL-3.0-only
+ */
+
 package org.ender_development.alltheoverlays.features.f3
 
 import net.minecraft.client.Minecraft
@@ -28,15 +33,17 @@ class F3Handler {
         .associate { it.first() to TextColor.valueOf(it.last().uppercase()) }
 
     private fun drop(input: String): Boolean = AllTheOverlaysConfig.F3MENU.sectionDisable.any { input.contains(it) }
-    private fun format(input: String): String = if (formatting.keys.none { input.contains(it) })
+    private fun format(input: String): String = if (formatting.keys.none { input.contains(it) }) {
         input
-    else
+    } else {
         "${formatting[formatting.keys.first { input.contains(it) }]?.mcColor ?: TextFormatting.WHITE}$input${TextFormatting.RESET}"
+    }
 
-    private fun draw(renderer: FontRenderer, text: String, x: Int, y: Int) = if (text.contains("§"))
+    private fun draw(renderer: FontRenderer, text: String, x: Int, y: Int) = if (text.contains("§")) {
         renderer.drawString(text, x, y, Color.WHITE.rgb)
-    else
+    } else {
         renderer.drawStringWithShadow(text, x.toFloat(), y.toFloat(), Color.WHITE.rgb)
+    }
 
     private val leftSide = F3Formatter({ drop(it) }, { format(it) })
     private val rightSide = F3Formatter({ drop(it) }, { format(it) })

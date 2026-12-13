@@ -113,9 +113,9 @@ class ControlsHandler {
                         100.0,
                         AllTheOverlaysConfig.CONTROLS.fovEffectScale * 100,
                         false,
-                        true
+                        true,
                     ),
-                    options[2].buttonB
+                    options[2].buttonB,
                 )
             }
         }
@@ -139,8 +139,9 @@ class ControlsHandler {
         when (event.gui) {
             is GuiVideoSettings -> {
                 val button = event.button
-                if (button != null && button.enabled && button.id == 200)
+                if (button != null && button.enabled && button.id == 200) {
                     ConfigManager.sync(Reference.MOD_ID, Config.Type.INSTANCE)
+                }
             }
         }
     }
