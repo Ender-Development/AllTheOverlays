@@ -10,6 +10,7 @@ import net.minecraftforge.common.config.ConfigManager
 import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.Mod
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
+import org.ender_development.alltheoverlays.features.biomecolornoise.BiomeColorNoiseConfig
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.features.controlling.ControlsConfig
 import org.ender_development.alltheoverlays.features.f3.F3Config
@@ -69,4 +70,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.f3menu")
     @Config.Comment("Hide and format the F3 debug-screen")
     val F3MENU = F3Config()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.biomecolornoise")
+    @Config.Comment("Add some color diversity to biome colors")
+    val BIOMECOLORNOISE = BiomeColorNoiseConfig()
 }

@@ -14,6 +14,7 @@ import net.minecraftforge.fml.common.gameevent.TickEvent
 import net.minecraftforge.fml.common.network.NetworkRegistry
 import net.minecraftforge.fml.common.network.simpleimpl.SimpleNetworkWrapper
 import net.minecraftforge.fml.relauncher.Side
+import org.ender_development.alltheoverlays.features.biomecolornoise.BiomeColorNoiseHandler
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
 import org.ender_development.alltheoverlays.features.controlling.ControlsHandler
 import org.ender_development.alltheoverlays.features.f3.F3Handler
@@ -56,6 +57,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.MODNAMETOOLTIP.enabled) ModNameHandler.init()
             if (AllTheOverlaysConfig.CONTROLS.enabled) ControlsHandler.init()
             if (AllTheOverlaysConfig.F3MENU.enabled) F3Handler.init()
+            if (AllTheOverlaysConfig.BIOMECOLORNOISE.enabled) BiomeColorNoiseHandler.init()
         }
     }
 
