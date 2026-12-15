@@ -33,6 +33,7 @@ class DurabilityTooltipHandler {
 
     @SubscribeEvent
     fun onItemTooltip(event: ItemTooltipEvent) {
+        if (event.flags.isAdvanced) return
         blacklistMods.apply {
             if (isNotEmpty()) return@apply
             addAll(AllTheOverlaysConfig.DURABILTYTOOLTIP.blacklistMod.filter { Loader.isModLoaded(it) })
