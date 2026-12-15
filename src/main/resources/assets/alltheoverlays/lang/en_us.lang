@@ -67,7 +67,25 @@ config.alltheoverlays.biomecolornoise=Biome Color Noise
 config.alltheoverlays.biomecolornoise.tooltip=Add some color diversity to biome colors
 config.alltheoverlays.expandtooltips=Expand Tooltips
 config.alltheoverlays.expandtooltips.tooltip=Add additional information to the tooltip of items
+config.alltheoverlays.durabilitytooltip=Durability Tooltip
+config.alltheoverlays.durabilitytooltip.tooltip=Add a pretty durability tooltip to damageable items
 
 options.alltheoverlays.foveffectscale=FOV Effect Scale:
 
 tooltip.alltheoverlays.anviluse=Used in %s:
+tooltip.alltheoverlays.bar.durability=Durability:
+tooltip.alltheoverlays.bar.bar_line=[%s]
+tooltip.alltheoverlays.bar.full=█
+tooltip.alltheoverlays.bar.empty=▒
+tooltip.alltheoverlays.numbers.durability=Durability: %s
+tooltip.alltheoverlays.numbers.full_durability=%s
+tooltip.alltheoverlays.numbers.damaged=%s / %s
+tooltip.alltheoverlays.text.durability=Durability: %s
+tooltip.alltheoverlays.text.pristine=Pristine
+tooltip.alltheoverlays.text.excellent=Excellent
+tooltip.alltheoverlays.text.good=Good
+tooltip.alltheoverlays.text.worn=Worn
+tooltip.alltheoverlays.text.weathered=Weathered
+tooltip.alltheoverlays.text.damaged=Damaged
+tooltip.alltheoverlays.text.battered=Battered
+tooltip.alltheoverlays.text.broken=Broken
