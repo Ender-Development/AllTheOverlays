@@ -7,6 +7,7 @@ package org.ender_development.alltheoverlays.utils.extensions
 
 import net.minecraft.client.Minecraft
 import net.minecraft.client.resources.I18n
+import net.minecraft.util.text.TextFormatting
 import net.minecraftforge.fml.common.FMLCommonHandler
 import org.ender_development.alltheoverlays.Reference
 import java.awt.Color
@@ -36,3 +37,5 @@ fun String.renderWidth(mc: Minecraft? = null): Int = if (FMLCommonHandler.instan
 } else {
     mc.fontRenderer.getStringWidth(this)
 }
+
+fun String.textFormat(vararg formatting: TextFormatting): String = "${formatting.joinToString("")}$this${TextFormatting.RESET}"

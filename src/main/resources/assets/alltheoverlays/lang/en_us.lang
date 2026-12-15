@@ -73,6 +73,9 @@ config.alltheoverlays.durabilitytooltip.tooltip=Add a pretty durability tooltip 
 options.alltheoverlays.foveffectscale=FOV Effect Scale:
 
 tooltip.alltheoverlays.anviluse=Used in %s:
+tooltip.alltheoverlays.nbt=NBT:
+tooltip.alltheoverlays.nbterror=Error formatting NBT data!
+tooltip.alltheoverlays.shift=Hold SHIFT to show NBT
 tooltip.alltheoverlays.bar.durability=Durability:
 tooltip.alltheoverlays.bar.bar_line=[%s]
 tooltip.alltheoverlays.bar.full=█

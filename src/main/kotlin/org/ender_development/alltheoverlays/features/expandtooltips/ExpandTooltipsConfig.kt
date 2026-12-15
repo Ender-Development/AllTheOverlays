@@ -16,4 +16,12 @@ class ExpandTooltipsConfig {
     @JvmField
     @Config.Comment("Show how many times an item has been crafted in an anvil")
     var anvilUse = true
+
+    @JvmField
+    @Config.Comment("Show the nbt value in the advanced tooltip")
+    var expandNbt = true
+
+    @JvmField
+    @Config.Comment("Should the nbt content be formatted?")
+    var formatNbt = true
 }
