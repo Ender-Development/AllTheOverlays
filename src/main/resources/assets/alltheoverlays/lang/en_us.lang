@@ -75,6 +75,7 @@ options.alltheoverlays.foveffectscale=FOV Effect Scale:
 tooltip.alltheoverlays.anviluse=Used in %s:
 tooltip.alltheoverlays.nbt=NBT:
 tooltip.alltheoverlays.nbterror=Error formatting NBT data!
+tooltip.alltheoverlays.nbtsize=NBT Size: %s bytes
 tooltip.alltheoverlays.shift=Hold SHIFT to show NBT
 tooltip.alltheoverlays.bar.durability=Durability:
 tooltip.alltheoverlays.bar.bar_line=[%s]

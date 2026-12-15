@@ -5,9 +5,12 @@
 
 package org.ender_development.alltheoverlays.features.expandtooltips
 
+import io.netty.buffer.Unpooled
 import net.minecraft.client.gui.GuiScreen
 import net.minecraft.init.Blocks
 import net.minecraft.item.ItemEnchantedBook
+import net.minecraft.item.ItemStack
+import net.minecraft.network.PacketBuffer
 import net.minecraft.util.text.TextFormatting
 import net.minecraftforge.common.MinecraftForge
 import net.minecraftforge.event.entity.player.ItemTooltipEvent
@@ -23,6 +26,9 @@ class ExpandTooltipsHandler {
         fun init() = MinecraftForge.EVENT_BUS.register(ExpandTooltipsHandler())
     }
 
+    var cacheItemStack: ItemStack = ItemStack.EMPTY
+    var cacheNbtSize = 0
+
     @SubscribeEvent
     fun onItemTooltip(event: ItemTooltipEvent) {
         val stack = event.itemStack
@@ -33,17 +39,23 @@ class ExpandTooltipsHandler {
                 event.toolTip.add("${"tooltip.alltheoverlays.anviluse".translate(Blocks.ANVIL.localizedName)} ${log2(stack.repairCost + 1.0).toInt()}")
             }
         }
-        if (AllTheOverlaysConfig.EXPANDTOOLTIPS.expandNbt && event.flags.isAdvanced && event.itemStack.hasTagCompound()) {
+        if (!event.flags.isAdvanced || !stack.hasTagCompound()) return
+        if (AllTheOverlaysConfig.EXPANDTOOLTIPS.nbtSize) {
+            if (cacheItemStack != stack) cacheNbtSize = PacketBuffer(Unpooled.buffer()).writeCompoundTag(stack.tagCompound).writerIndex()
+            cacheItemStack = stack
+            event.toolTip.add("tooltip.alltheoverlays.nbtsize".translate(cacheNbtSize.toString().textFormat(if (cacheNbtSize >= 2_000_000) TextFormatting.DARK_RED else TextFormatting.DARK_GREEN)))
+        }
+        if (AllTheOverlaysConfig.EXPANDTOOLTIPS.nbtExpand) {
             if (GuiScreen.isShiftKeyDown()) {
                 event.toolTip.add("tooltip.alltheoverlays.nbt".translate().textFormat(TextFormatting.BOLD))
-                if (AllTheOverlaysConfig.EXPANDTOOLTIPS.formatNbt) {
+                if (AllTheOverlaysConfig.EXPANDTOOLTIPS.nbtFormat) {
                     event.toolTip.addAll(
-                        event.itemStack.tagCompound?.toPrettyJson()?.lines() ?: listOf(
+                        stack.tagCompound?.toPrettyJson()?.lines() ?: listOf(
                             "tooltip.alltheoverlays.nbterror".translate().textFormat(TextFormatting.RED),
                         ),
                     )
                 } else {
-                    event.toolTip.add(event.itemStack.tagCompound?.toString().orEmpty())
+                    event.toolTip.add(stack.tagCompound?.toString().orEmpty())
                 }
             } else {
                 event.toolTip.add("tooltip.alltheoverlays.shift".translate())

@@ -18,10 +18,14 @@ class ExpandTooltipsConfig {
     var anvilUse = true
 
     @JvmField
-    @Config.Comment("Show the nbt value in the advanced tooltip")
-    var expandNbt = true
+    @Config.Comment("Show the NBT value in the advanced tooltip")
+    var nbtExpand = true
 
     @JvmField
-    @Config.Comment("Should the nbt content be formatted?")
-    var formatNbt = true
+    @Config.Comment("Should the NBT content be formatted?")
+    var nbtFormat = true
+
+    @JvmField
+    @Config.Comment("Display the NBT size in the tooltip")
+    var nbtSize = true
 }
