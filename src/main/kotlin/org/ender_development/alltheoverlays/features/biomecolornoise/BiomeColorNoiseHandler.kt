@@ -45,12 +45,11 @@ object BiomeColorNoiseHandler {
         return { x, z -> (gen.getValue(x, z) + 1) / 2 }
     }
 
-    private fun noisy(base: BiomeColorHelper.ColorResolver, seed: String, scale: Double, darkness: Double): BiomeColorHelper.ColorResolver =
-        BiomeColorHelper.ColorResolver { biome, pos ->
-            val noise = AllTheOverlaysConfig.BIOMECOLORNOISE.noiseMode.create(seed)
-            val t = curve(noise(pos.x / scale, pos.z / scale))
-            darken(base.getColorAtPos(biome, pos), t * darkness)
-        }
+    private fun noisy(base: BiomeColorHelper.ColorResolver, seed: String, scale: Double, darkness: Double): BiomeColorHelper.ColorResolver = BiomeColorHelper.ColorResolver { biome, pos ->
+        val noise = AllTheOverlaysConfig.BIOMECOLORNOISE.noiseMode.create(seed)
+        val t = curve(noise(pos.x / scale, pos.z / scale))
+        darken(base.getColorAtPos(biome, pos), t * darkness)
+    }
 
     private fun curve(amount: Double): Double {
         val a = amount.coerceIn(0.0, 1.0)
