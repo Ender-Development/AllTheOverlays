@@ -17,6 +17,7 @@ import net.minecraftforge.fml.relauncher.Side
 import org.ender_development.alltheoverlays.features.biomecolornoise.BiomeColorNoiseHandler
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsHandler
 import org.ender_development.alltheoverlays.features.controlling.ControlsHandler
+import org.ender_development.alltheoverlays.features.expandtooltips.ExpandTooltipsHandler
 import org.ender_development.alltheoverlays.features.f3.F3Handler
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchHandler
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayHandler
@@ -58,6 +59,7 @@ object AllTheOverlays {
             if (AllTheOverlaysConfig.CONTROLS.enabled) ControlsHandler.init()
             if (AllTheOverlaysConfig.F3MENU.enabled) F3Handler.init()
             if (AllTheOverlaysConfig.BIOMECOLORNOISE.enabled) BiomeColorNoiseHandler.init()
+            if (AllTheOverlaysConfig.EXPANDTOOLTIPS.enabled) ExpandTooltipsHandler.init()
         }
     }
 

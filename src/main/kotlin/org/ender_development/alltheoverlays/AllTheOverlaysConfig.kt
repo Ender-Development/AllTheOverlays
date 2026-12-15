@@ -13,6 +13,7 @@ import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import org.ender_development.alltheoverlays.features.biomecolornoise.BiomeColorNoiseConfig
 import org.ender_development.alltheoverlays.features.chunkbounds.ChunkBoundsConfig
 import org.ender_development.alltheoverlays.features.controlling.ControlsConfig
+import org.ender_development.alltheoverlays.features.expandtooltips.ExpandTooltipsConfig
 import org.ender_development.alltheoverlays.features.f3.F3Config
 import org.ender_development.alltheoverlays.features.itemsearch.ItemSearchConfig
 import org.ender_development.alltheoverlays.features.lightoverlay.LightOverlayConfig
@@ -75,4 +76,9 @@ object AllTheOverlaysConfig {
     @Config.LangKey("config.alltheoverlays.biomecolornoise")
     @Config.Comment("Add some color diversity to biome colors")
     val BIOMECOLORNOISE = BiomeColorNoiseConfig()
+
+    @JvmField
+    @Config.LangKey("config.alltheoverlays.expandtooltips")
+    @Config.Comment("Add additional information to the tooltip of items")
+    val EXPANDTOOLTIPS = ExpandTooltipsConfig()
 }

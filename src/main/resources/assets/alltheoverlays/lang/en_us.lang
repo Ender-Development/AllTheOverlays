@@ -65,5 +65,9 @@ alltheoverlays.f3menu.sectioncolor=Define what sections should be color coded
 alltheoverlays.f3menu.sectiondisable=Define what section should be hidden
 config.alltheoverlays.biomecolornoise=Biome Color Noise
 config.alltheoverlays.biomecolornoise.tooltip=Add some color diversity to biome colors
+config.alltheoverlays.expandtooltips=Expand Tooltips
+config.alltheoverlays.expandtooltips.tooltip=Add additional information to the tooltip of items
 
 options.alltheoverlays.foveffectscale=FOV Effect Scale:
+
+tooltip.alltheoverlays.anviluse=Used in %s:
