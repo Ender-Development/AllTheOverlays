@@ -72,19 +72,21 @@ config.alltheoverlays.durabilitytooltip.tooltip=Add a pretty durability tooltip 
 
 options.alltheoverlays.foveffectscale=FOV Effect Scale:
 
-tooltip.alltheoverlays.anviluse=Used in %s:
-tooltip.alltheoverlays.nbt=NBT:
-tooltip.alltheoverlays.nbterror=Error formatting NBT data!
-tooltip.alltheoverlays.nbtsize=NBT Size: %s bytes
-tooltip.alltheoverlays.shift=Hold SHIFT to show NBT
-tooltip.alltheoverlays.alt=Hold ALT to show resource data
-tooltip.alltheoverlays.alt.info=§8§oAdvanced Info:
+tooltip.alltheoverlays.anvil.use=Used in %s: %s
+
+tooltip.alltheoverlays.nbt=§6NBT Data:
+tooltip.alltheoverlays.nbt.error=Error formatting NBT data!
+tooltip.alltheoverlays.nbt.size=NBT Size: %s bytes
+tooltip.alltheoverlays.shift=Hold §6[SHIFT]§7 to show NBT
+tooltip.alltheoverlays.alt=Hold §6[ALT]§7 to show resource data
+tooltip.alltheoverlays.alt.info=§6Advanced Info:
 tooltip.alltheoverlays.alt.none=§8    None
 tooltip.alltheoverlays.alt.ore=§7  - OreDicts:
 tooltip.alltheoverlays.alt.code=§7  - Code Name:
 tooltip.alltheoverlays.alt.local=§7  - Item's Unlocalized Name:
 tooltip.alltheoverlays.alt.meta=§7  - Metadata:
 tooltip.alltheoverlays.alt.meta.local=§7  - Meta's Unlocalized Name:
+
 tooltip.alltheoverlays.bar.durability=Durability:
 tooltip.alltheoverlays.bar.bar_line=[%s]
 tooltip.alltheoverlays.bar.full=█
