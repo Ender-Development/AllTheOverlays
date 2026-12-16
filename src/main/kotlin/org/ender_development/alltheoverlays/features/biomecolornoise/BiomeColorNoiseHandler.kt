@@ -24,9 +24,24 @@ typealias Noise2D = (x: Double, z: Double) -> Double
 @SideOnly(Side.CLIENT)
 object BiomeColorNoiseHandler {
     fun init() {
-        BiomeColorHelper.GRASS_COLOR = noisy(BiomeColorHelper.GRASS_COLOR, "NOISE_GRASS", scale = 8.0, darkness = 0.25)
-        BiomeColorHelper.WATER_COLOR = noisy(BiomeColorHelper.WATER_COLOR, "NOISE_WATER", scale = 16.0, darkness = 0.3)
-        BiomeColorHelper.FOLIAGE_COLOR = noisy(BiomeColorHelper.FOLIAGE_COLOR, "NOISE_FOLIAGE", scale = 8.0, darkness = 1.0)
+        BiomeColorHelper.GRASS_COLOR = noisy(
+            BiomeColorHelper.GRASS_COLOR,
+            AllTheOverlaysConfig.BIOMECOLORNOISE.grassSeed,
+            scale = AllTheOverlaysConfig.BIOMECOLORNOISE.grassScale,
+            darkness = AllTheOverlaysConfig.BIOMECOLORNOISE.grassDarkness,
+        )
+        BiomeColorHelper.WATER_COLOR = noisy(
+            BiomeColorHelper.WATER_COLOR,
+            AllTheOverlaysConfig.BIOMECOLORNOISE.waterSeed,
+            scale = AllTheOverlaysConfig.BIOMECOLORNOISE.waterScale,
+            darkness = AllTheOverlaysConfig.BIOMECOLORNOISE.waterDarkness,
+        )
+        BiomeColorHelper.FOLIAGE_COLOR = noisy(
+            BiomeColorHelper.FOLIAGE_COLOR,
+            AllTheOverlaysConfig.BIOMECOLORNOISE.foliageSeed,
+            scale = AllTheOverlaysConfig.BIOMECOLORNOISE.foliageScale,
+            darkness = AllTheOverlaysConfig.BIOMECOLORNOISE.foliageDarkness,
+        )
     }
 
     private fun NoiseGeneratorMode.create(seed: String): Noise2D = when (this) {
