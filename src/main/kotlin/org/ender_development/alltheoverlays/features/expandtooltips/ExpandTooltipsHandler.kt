@@ -97,6 +97,7 @@ class ExpandTooltipsHandler {
         val color = when {
             cacheNbtSize > NBT_HARD_LIMIT -> TextFormatting.DARK_RED
             cacheNbtSize > NBT_WARN_THRESHOLD -> TextFormatting.RED
+            cacheNbtSize > 1_000_000 -> TextFormatting.GOLD
             else -> TextFormatting.DARK_GREEN
         }
         tt.add("tooltip.alltheoverlays.nbt.size".translate(text.textFormat(color)))
