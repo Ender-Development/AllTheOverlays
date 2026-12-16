@@ -11,11 +11,13 @@ import net.minecraft.client.gui.ScaledResolution
 import net.minecraft.util.text.TextFormatting
 import net.minecraftforge.client.event.RenderGameOverlayEvent
 import net.minecraftforge.common.MinecraftForge
+import net.minecraftforge.fml.client.event.ConfigChangedEvent
 import net.minecraftforge.fml.common.eventhandler.EventPriority
 import net.minecraftforge.fml.common.eventhandler.SubscribeEvent
 import net.minecraftforge.fml.relauncher.Side
 import net.minecraftforge.fml.relauncher.SideOnly
 import org.ender_development.alltheoverlays.AllTheOverlaysConfig
+import org.ender_development.alltheoverlays.Reference
 import org.ender_development.alltheoverlays.utils.enums.TextColor
 import java.awt.Color
 
@@ -64,5 +66,13 @@ class F3Handler {
             draw(mc.fontRenderer, string, screenWidth - width - 2, 2 + height * index)
         }
         event.isCanceled = true
+    }
+
+    @SubscribeEvent
+    fun onConfigChanged(event: ConfigChangedEvent) {
+        if (event.modID == Reference.MOD_ID) {
+            leftSide.invalidate()
+            rightSide.invalidate()
+        }
     }
 }
