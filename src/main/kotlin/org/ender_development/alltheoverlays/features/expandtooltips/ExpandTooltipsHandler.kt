@@ -21,11 +21,15 @@ import org.ender_development.alltheoverlays.AllTheOverlaysConfig
 import org.ender_development.alltheoverlays.utils.extensions.textFormat
 import org.ender_development.alltheoverlays.utils.extensions.toPrettyJson
 import org.ender_development.alltheoverlays.utils.extensions.translate
+import java.util.Locale
 import kotlin.math.log2
 
 class ExpandTooltipsHandler {
     companion object {
         fun init() = MinecraftForge.EVENT_BUS.register(ExpandTooltipsHandler())
+
+        private const val NBT_WARN_THRESHOLD = 2_000_000L
+        private const val NBT_HARD_LIMIT = 2_097_152L
     }
 
     var cacheItemStack: ItemStack = ItemStack.EMPTY
@@ -85,7 +89,17 @@ class ExpandTooltipsHandler {
     private fun nbtSize(tt: MutableList<String>, stack: ItemStack) {
         if (cacheItemStack != stack) cacheNbtSize = PacketBuffer(Unpooled.buffer()).writeCompoundTag(stack.tagCompound).writerIndex()
         cacheItemStack = stack
-        tt.add("tooltip.alltheoverlays.nbt.size".translate(cacheNbtSize.toString().textFormat(if (cacheNbtSize >= 2_000_000) TextFormatting.DARK_RED else TextFormatting.DARK_GREEN)))
+        val text = when {
+            cacheNbtSize < 1_000 -> "$cacheNbtSize B"
+            cacheNbtSize < 1_000_000 -> String.format(Locale.ROOT, "%.1f KB", cacheNbtSize / 1_000.0)
+            else -> String.format(Locale.ROOT, "%.2f MB", cacheNbtSize / 1_000_000.0)
+        }
+        val color = when {
+            cacheNbtSize > NBT_HARD_LIMIT -> TextFormatting.DARK_RED
+            cacheNbtSize > NBT_WARN_THRESHOLD -> TextFormatting.RED
+            else -> TextFormatting.DARK_GREEN
+        }
+        tt.add("tooltip.alltheoverlays.nbt.size".translate(text.textFormat(color)))
     }
 
     private fun nbtExpand(tt: MutableList<String>, stack: ItemStack) {
