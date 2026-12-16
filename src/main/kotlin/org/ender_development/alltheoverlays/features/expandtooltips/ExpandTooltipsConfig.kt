@@ -28,4 +28,8 @@ class ExpandTooltipsConfig {
     @JvmField
     @Config.Comment("Display the NBT size in the tooltip")
     var nbtSize = true
+
+    @JvmField
+    @Config.Comment("Display additional info when pressing ALT")
+    var altInfo = true
 }
