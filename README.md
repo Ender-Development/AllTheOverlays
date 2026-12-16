@@ -74,9 +74,16 @@ This mod contains multiple rewrites of previously released mods as well as new a
   - Master volume slider in main options gui
 - [Mod Name Tooltip](https://www.curseforge.com/minecraft/mc-mods/mod-name-tooltip)
   - option to mimic JEI / HEI
-- [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks)
+- [NBT Tracker](https://www.curseforge.com/minecraft/mc-mods/nbt-tracker)
+- [NBT Tooltips](https://www.curseforge.com/minecraft/mc-mods/nbt-tooltips)
+- [F3 is my Shawty](https://www.curseforge.com/minecraft/mc-mods/f3-is-my-shawty)
+- [Ambient Environment](https://www.curseforge.com/minecraft/mc-mods/ambient-environment)
+  - support more noise generators
+  - additional config options for scale, darkness, initial seed
+- based on features in [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks)
   - new options to disable realms, auto-jump, touch-control
   - option to force uncap fps and change max render distance
+  - tweak FOV effect intensity via slider
   - improved controls GUI
     - 'toggle free' now shows a keyboard instead of plain list 
 
@@ -84,7 +91,7 @@ I already have plans for more:
 - MPUtils, CustomUI, Classic Bar, ...
 - [Ender's Modpack Tweaks](https://www.curseforge.com/minecraft/mc-mods/ender-modpack-tweaks) ('Neat' implementation)
 
-More to come! Also note that no code was taken from any of the above listed mods. They just function as reference so you know what to expect from this mod.The reason is that I rewrote all the functionality in Kotlin to improve my skills with this language as well as practicing rendering things. God, I hate rendering stuff!
+More to come! Also note that **nothing** was taken from any of the above listed mods. They just function as reference so you know what to expect from this mod. The reason is that I rewrote all the functionality in Kotlin to improve my skills with this language as well as practicing rendering things. God, I hate rendering stuff!
 <!---freshmark /description -->
 <!-- modrinth_exclude.start -->
 <!---freshmark partnership
